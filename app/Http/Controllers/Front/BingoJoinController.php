@@ -21,7 +21,6 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
-use App\Jobs\BingoJob;
 use App\Models\Bingo;
 use App\Services\Bingo\BingoService;
 use Illuminate\Support\Facades\View;
@@ -42,9 +41,7 @@ class BingoJoinController extends Controller
             'bingoUserData' => $bingoUserData,
         ]);
 
-        // Tell the other players this one joined (their map pin).
-        BingoJob::dispatch($bingo, $bingoUser);
-
+        // Other players' cards see this player join on their next check (BingoCard::checkForUpdates).
         return View::make('front.bingo.card', compact('bingo', 'bingoUser'));
     }
 }

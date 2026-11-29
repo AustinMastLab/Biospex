@@ -20,13 +20,14 @@
 
 namespace App\Livewire;
 
-use App\Jobs\BingoJob;
 use App\Models\Bingo;
 use App\Models\BingoUser;
 use App\Services\Bingo\BingoService;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Renderless;
 use Livewire\Component;
 
 /**
@@ -34,7 +35,10 @@ use Livewire\Component;
  *
  * The card's words live on the server; the browser marks squares instantly (Alpine) and asks claimWin() only when a
  * line looks complete. A win counts, and is announced to the other players, only when the marked squares make a line
- * on this card. Players joining and other players' wins arrive as BingoEvent over Reverb.
+ * on this card.
+ *
+ * Other players' joins and wins reach the card by polling (checkForUpdates, every few seconds): joins are the game's
+ * bingo_users rows; a win is kept in the cache only long enough for the other cards to see it (WIN_SECONDS).
  */
 class BingoCard extends Component
 {
@@ -42,6 +46,11 @@ class BingoCard extends Component
      * The free centre square (the project logo).
      */
     public const FREE = 'c3';
+
+    /**
+     * How long a win stays in the cache for the other cards to pick up; nothing keeps it after that.
+     */
+    public const WIN_SECONDS = 120;
 
     #[Locked]
     public int $bingoId;
@@ -75,12 +84,26 @@ class BingoCard extends Component
     #[Locked]
     public ?int $wonDeal = null;
 
+    /**
+     * The newest player this card knows of; later players are new pins on the map.
+     */
+    #[Locked]
+    public int $lastPlayerId = 0;
+
+    /**
+     * When this card last looked for wins (microtime), so each win is announced once.
+     */
+    #[Locked]
+    public float $checkedAt = 0;
+
     public function mount(Bingo $bingo, BingoUser $bingoUser): void
     {
         $this->bingoId = $bingo->id;
         $this->bingoUuid = $bingo->uuid;
         $this->bingoUserId = $bingoUser->id;
         $this->bingoUserUuid = $bingoUser->uuid;
+        $this->lastPlayerId = (int) BingoUser::where('bingo_id', $bingo->id)->max('id');
+        $this->checkedAt = microtime(true);
         $this->newCard();
     }
 
@@ -137,41 +160,62 @@ class BingoCard extends Component
         }
 
         $this->wonDeal = $this->deal;
-        BingoJob::dispatch(Bingo::findOrFail($this->bingoId), BingoUser::findOrFail($this->bingoUserId), true);
+        $this->recordWin(BingoUser::findOrFail($this->bingoUserId));
         $this->dispatch('bingo-won', message: t('You are a winner!! Congratulations!!'));
     }
 
     /**
-     * @return array<string, string>
+     * Polled by the card: announce players who joined, and other players' wins, since the last check.
      */
-    public function getListeners(): array
+    #[Renderless]
+    public function checkForUpdates(): void
     {
-        return [
-            'echo:'.config('config.poll_bingo_channel').'.'.$this->bingoUuid.',BingoEvent' => 'playerUpdate',
-        ];
+        $players = BingoUser::where('bingo_id', $this->bingoId)
+            ->where('id', '>', $this->lastPlayerId)
+            ->orderBy('id')
+            ->get(['id', 'uuid', 'latitude', 'longitude', 'city']);
+
+        foreach ($players as $player) {
+            $this->lastPlayerId = $player->id;
+            if ($player->id !== $this->bingoUserId) {
+                $this->dispatch('bingo-player-joined', marker: [
+                    'uuid' => $player->uuid,
+                    'latitude' => (float) $player->latitude,
+                    'longitude' => (float) $player->longitude,
+                    'city' => $player->city,
+                ]);
+            }
+        }
+
+        $since = $this->checkedAt;
+        $this->checkedAt = microtime(true);
+
+        foreach (Cache::get(self::winsKey($this->bingoUuid), []) as $win) {
+            if ($win['at'] > $since && $win['uuid'] !== $this->bingoUserUuid) {
+                $this->dispatch('bingo-won', message: t('We Have A Winner In %s!!', (string) $win['city']));
+            }
+        }
     }
 
     /**
-     * Another player joined (their map pin) or won. A win's marker is the winner's existing pin, so it is not added again.
-     *
-     * @param  array{data?: string}  $event
+     * Keep the win in the cache for WIN_SECONDS, with the game's other recent wins.
      */
-    public function playerUpdate(array $event): void
+    private function recordWin(BingoUser $winner): void
     {
-        $data = json_decode($event['data'] ?? '', true);
-        $marker = $data['marker'] ?? null;
+        $key = self::winsKey($this->bingoUuid);
+        $now = microtime(true);
+        $wins = array_filter(Cache::get($key, []), fn (array $win) => $win['at'] > $now - self::WIN_SECONDS);
+        $wins[] = ['uuid' => $winner->uuid, 'city' => (string) $winner->city, 'at' => $now];
 
-        if (! is_array($marker) || ($marker['uuid'] ?? null) === $this->bingoUserUuid) {
-            return;
-        }
+        Cache::put($key, array_values($wins), self::WIN_SECONDS);
+    }
 
-        if (! empty($data['winner'])) {
-            $this->dispatch('bingo-won', message: t('We Have A Winner In %s!!', (string) ($data['winner']['city'] ?? '')));
-
-            return;
-        }
-
-        $this->dispatch('bingo-player-joined', marker: $marker);
+    /**
+     * The cache key for a game's recent wins.
+     */
+    public static function winsKey(string $bingoUuid): string
+    {
+        return 'bingo-wins:'.$bingoUuid;
     }
 
     public function render(): View

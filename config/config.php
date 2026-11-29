@@ -75,8 +75,6 @@ return [
     // Whether OCR is enabled for overnight scripts.
     'ocr_enabled' => env('OCR_ENABLED', true),
 
-    'poll_bingo_channel' => 'bingo',
-
     'project_assets' => [
         'Website URL',
         'Video URL',

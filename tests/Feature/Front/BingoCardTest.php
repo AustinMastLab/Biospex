@@ -18,18 +18,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-use App\Jobs\BingoJob;
 use App\Livewire\BingoCard;
 use App\Models\Bingo;
 use App\Models\BingoUser;
 use App\Models\BingoWord;
-use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
 beforeEach(function () {
-    Bus::fake([BingoJob::class]);
     Storage::fake('s3');
 
     $this->bingo = Bingo::factory()->create();
@@ -38,6 +36,16 @@ beforeEach(function () {
     }
     $this->bingoUser = BingoUser::factory()->for($this->bingo)->create();
 });
+
+/**
+ * The game's wins waiting in the cache for the other cards.
+ *
+ * @return array<int, array{uuid: string, city: string, at: float}>
+ */
+function cachedBingoWins(): array
+{
+    return Cache::get(BingoCard::winsKey(test()->bingo->uuid), []);
+}
 
 function bingoCard(): Testable
 {
@@ -62,10 +70,11 @@ it('counts a win when the marked squares make a line, and announces it once per 
         ->call('claimWin', ['a3', 'b3', 'd3', 'e3'])
         ->assertDispatched('bingo-won', message: t('You are a winner!! Congratulations!!'));
 
-    Bus::assertDispatched(BingoJob::class, fn (BingoJob $job) => (fn () => $this->winner)->call($job) === true);
+    expect(cachedBingoWins())->toHaveCount(1)
+        ->and(cachedBingoWins()[0])->toMatchArray(['uuid' => $this->bingoUser->uuid, 'city' => (string) $this->bingoUser->city]);
 
     $card->call('claimWin', ['a1', 'a2', 'a3', 'a4', 'a5']);
-    Bus::assertDispatchedTimes(BingoJob::class, 1);
+    expect(cachedBingoWins())->toHaveCount(1);
 });
 
 it('does not count a claim that makes no line, or that names squares not on the card', function () {
@@ -74,7 +83,7 @@ it('does not count a claim that makes no line, or that names squares not on the 
         ->call('claimWin', ['a3', 'b3', 'd3', 'z9'])
         ->assertNotDispatched('bingo-won');
 
-    Bus::assertNotDispatched(BingoJob::class);
+    expect(cachedBingoWins())->toBe([]);
 });
 
 it('lets a player win again on a new card', function () {
@@ -84,24 +93,45 @@ it('lets a player win again on a new card', function () {
         ->assertSet('deal', 2)
         ->call('claimWin', ['c1', 'c2', 'c4', 'c5']);
 
-    Bus::assertDispatchedTimes(BingoJob::class, 2);
+    expect(cachedBingoWins())->toHaveCount(2);
 });
 
-it('passes other players joining and winning to the page, but not this player\'s own', function () {
-    $marker = ['uuid' => 'other-player', 'latitude' => 30.2, 'longitude' => -97.7, 'city' => 'Austin'];
+it('polls every five seconds for other players\' joins and wins', function () {
+    bingoCard()->assertSeeHtml('wire:poll.5s="checkForUpdates"');
+});
 
-    bingoCard()
-        ->call('playerUpdate', ['data' => json_encode(['marker' => $marker, 'winner' => null])])
-        ->assertDispatched('bingo-player-joined', marker: $marker)
-        ->assertNotDispatched('bingo-won');
+it('adds a pin for each player who joined since the last check, once, and not for this player', function () {
+    $card = bingoCard();
+    $joined = BingoUser::factory()->for($this->bingo)->create(['latitude' => 30.2, 'longitude' => -97.7, 'city' => 'Austin']);
+    BingoUser::factory()->create(); // another game's player
 
-    // A win announces the winner without adding their map pin a second time.
-    bingoCard()
-        ->call('playerUpdate', ['data' => json_encode(['marker' => $marker, 'winner' => ['city' => 'Austin', 'uuid' => 'other-player']])])
+    $card->call('checkForUpdates')
+        ->assertDispatched('bingo-player-joined', marker: ['uuid' => (string) $joined->uuid, 'latitude' => 30.2, 'longitude' => -97.7, 'city' => 'Austin'])
+        ->assertSet('lastPlayerId', $joined->id);
+
+    $card->call('checkForUpdates')->assertNotDispatched('bingo-player-joined');
+});
+
+it('announces another player\'s win once, without adding their pin again, and not this player\'s own', function () {
+    $card = bingoCard();
+    $winner = BingoUser::factory()->for($this->bingo)->create(['city' => 'Austin']);
+    $card->call('checkForUpdates');
+
+    bingoCard()->call('claimWin', ['a3', 'b3', 'd3', 'e3']); // this player's own win, from another tab
+    Livewire::test(BingoCard::class, ['bingo' => $this->bingo, 'bingoUser' => $winner])->call('claimWin', ['a3', 'b3', 'd3', 'e3']);
+
+    $card->call('checkForUpdates')
         ->assertDispatched('bingo-won', message: t('We Have A Winner In %s!!', 'Austin'))
         ->assertNotDispatched('bingo-player-joined');
+    expect(collect($card->effects['dispatches'] ?? [])->where('name', 'bingo-won'))->toHaveCount(1);
 
-    bingoCard()
-        ->call('playerUpdate', ['data' => json_encode(['marker' => [...$marker, 'uuid' => test()->bingoUser->uuid], 'winner' => null])])
-        ->assertNotDispatched('bingo-player-joined');
+    $card->call('checkForUpdates')->assertNotDispatched('bingo-won');
+});
+
+it('keeps a win in the cache only for a short time', function () {
+    bingoCard()->call('claimWin', ['a3', 'b3', 'd3', 'e3']);
+
+    $this->travel(BingoCard::WIN_SECONDS + 1)->seconds();
+
+    expect(cachedBingoWins())->toBe([]);
 });

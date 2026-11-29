@@ -1,8 +1,9 @@
 {{--
     A player's bingo card (App\Livewire\BingoCard). Squares are marked in the browser (Alpine) so play never waits on
     the server; when the marks complete a line, claimWin() checks it on the server. A new card ($deal) starts fresh.
+    Every five seconds the card asks for players who joined and other players' wins (checkForUpdates).
 --}}
-<div>
+<div wire:poll.5s="checkForUpdates">
     <div id="bingo-rows" class="bingo" wire:key="card-{{ $deal }}"
          x-data="{
             marked: [@js(\App\Livewire\BingoCard::FREE)],

@@ -16,11 +16,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Imports run in the order written: jQuery and the libraries first, then the page scripts that use them.
-import "./jquery-global.js";
-import "./app.js";
+// Admin pages. Imports run in the order written: the modal first, then the page scripts.
+// No jQuery or Bootstrap JavaScript: interactions are Alpine (with Livewire) or plain JavaScript; Bootstrap is CSS only.
 import "./modal.js";
-import "./admin-globals.js";
 import "./common.js";
 import "./tooltips.js";
 import "./alpine-components.js";

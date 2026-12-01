@@ -36,13 +36,9 @@ beforeEach(function () {
         'config.health_check_ping_url' => PING_URL,
         'config.error_alerts.enabled' => true,
         'config.error_alerts.to' => 'alerts@example.org',
-        'broadcasting.connections.reverb.app_id' => 'dev.biospex',
-        'broadcasting.connections.reverb.options' => ['host' => 'dev.biospex.org', 'port' => 443, 'scheme' => 'https'],
     ]);
     Mail::fake();
-    $this->reverbStatus = 401;
     Http::fake([
-        'dev.biospex.org/*' => fn () => Http::response('', $this->reverbStatus),
         'hc-ping.com/*' => Http::response('OK'),
     ]);
 });
@@ -58,7 +54,7 @@ function supervisorStates(array $states): void
 }
 
 it('pings Healthchecks.io when everything is running', function () {
-    supervisorStates(['default_00' => 'RUNNING', 'biospex-reverb_00' => 'RUNNING']);
+    supervisorStates(['default_00' => 'RUNNING', 'biospex-chart_00' => 'RUNNING']);
 
     $this->artisan('app:health-check')->assertSuccessful();
 
@@ -88,7 +84,7 @@ it('alerts about a stopped Panoptes listener when it is enabled', function () {
 });
 
 it('waits for a second failed check before alerting', function () {
-    supervisorStates(['default_00' => 'FATAL', 'biospex-reverb_00' => 'RUNNING']);
+    supervisorStates(['default_00' => 'FATAL', 'biospex-chart_00' => 'RUNNING']);
 
     $this->artisan('app:health-check')->assertSuccessful();
 
@@ -100,16 +96,6 @@ it('waits for a second failed check before alerting', function () {
     Mail::assertSent(HealthCheckAlert::class, fn (HealthCheckAlert $mail) => $mail->hasTo('alerts@example.org')
         && $mail->problems === ['default_00 is FATAL.']);
     Http::assertSent(fn (HttpRequest $request) => $request->url() === PING_URL.'/fail');
-});
-
-it('reports Reverb as down when it returns a server error', function () {
-    supervisorStates(['default_00' => 'RUNNING']);
-    $this->reverbStatus = 502;
-
-    $this->artisan('app:health-check')->assertSuccessful();
-    $this->artisan('app:health-check')->assertFailed();
-
-    Mail::assertSent(HealthCheckAlert::class, fn (HealthCheckAlert $mail) => str_contains($mail->problems[0], 'Reverb returned HTTP 502'));
 });
 
 it('reports when Supervisor cannot be reached', function () {
@@ -125,7 +111,7 @@ it('reports when Supervisor cannot be reached', function () {
 
 it('logs the problems on every failed check', function () {
     Log::spy();
-    supervisorStates(['default_00' => 'FATAL', 'biospex-reverb_00' => 'RUNNING']);
+    supervisorStates(['default_00' => 'FATAL', 'biospex-chart_00' => 'RUNNING']);
 
     $this->artisan('app:health-check');
     $this->artisan('app:health-check');

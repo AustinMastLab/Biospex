@@ -57,3 +57,29 @@ it('leaves no APP_CURRENT_PATH placeholder in the rendered configs', function ()
 
     expect(collect(Storage::files('supervisor'))->contains(fn (string $file) => str_contains(Storage::get($file), 'APP_CURRENT_PATH')))->toBeFalse();
 });
+
+it('removes a rendered config whose template is gone, so Supervisor drops that program', function () {
+    Storage::fake();
+    Storage::put('supervisor/reverb.conf', '[program:biospex-reverb]
+command=php artisan reverb:start
+');
+    Storage::put('supervisor/notes.txt', 'not a Supervisor config');
+
+    $this->artisan('app:deploy-files', ['--current-path' => '/data/web/biospex/current'])->assertSuccessful();
+
+    Storage::assertMissing('supervisor/reverb.conf');
+    Storage::assertExists('supervisor/notes.txt');
+    Storage::assertExists('supervisor/group.conf');
+});
+
+it('only reports a stale config in a dry run', function () {
+    Storage::fake();
+    Storage::put('supervisor/reverb.conf', '[program:biospex-reverb]
+');
+
+    $this->artisan('app:deploy-files', ['--dry-run' => true])
+        ->expectsOutputToContain('Would remove reverb.conf (no template).')
+        ->assertSuccessful();
+
+    Storage::assertExists('supervisor/reverb.conf');
+});

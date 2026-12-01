@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 /**
- * Checks that the queue workers, Reverb and (when enabled) the Panoptes listener are running.
+ * Checks that the queue workers and (when enabled) the Panoptes listener are running.
  *
  * SQS listeners are skipped: they are started on demand and stop themselves when idle.
  * A problem is only reported when the previous check failed too, so the few seconds
@@ -61,14 +61,14 @@ class AppHealthCheckCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Check that the queue workers, Reverb and the Panoptes listener are running, and alert if not.';
+    protected $description = 'Check that the queue workers and the Panoptes listener are running, and alert if not.';
 
     /**
      * Execute the console command.
      */
     public function handle(SupervisorControlService $supervisor): int
     {
-        $problems = [...$this->checkProcesses($supervisor), ...$this->checkReverb()];
+        $problems = $this->checkProcesses($supervisor);
         $pingUrl = config('config.health_check_ping_url');
 
         if ($problems === []) {
@@ -133,31 +133,6 @@ class AppHealthCheckCommand extends Command
         }
 
         return $problems;
-    }
-
-    /**
-     * Whether Reverb answers. Without credentials it returns 401 when up; nginx returns 502 when it's down.
-     *
-     * @return array<int, string>
-     */
-    protected function checkReverb(): array
-    {
-        $options = config('broadcasting.connections.reverb.options');
-        $appId = config('broadcasting.connections.reverb.app_id');
-
-        if (empty($options['host']) || empty($appId)) {
-            return [];
-        }
-
-        $url = sprintf('%s://%s:%s/apps/%s/channels', $options['scheme'], $options['host'], $options['port'], $appId);
-
-        try {
-            $status = Http::timeout(10)->get($url)->status();
-        } catch (Throwable $e) {
-            return ["Reverb could not be reached at {$url}: {$e->getMessage()}"];
-        }
-
-        return $status >= 500 ? ["Reverb returned HTTP {$status} at {$url}."] : [];
     }
 
     /**

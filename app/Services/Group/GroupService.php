@@ -73,8 +73,6 @@ class GroupService
         $admin = $this->user::find(1);
         $admin->assignGroup($group);
 
-        event('group.saved');
-
         return $group;
     }
 
@@ -161,21 +159,5 @@ class GroupService
         return $this->group->whereHas('users', function ($query) use ($user) {
             $query->where('user_id', $user->id);
         })->pluck('title', 'id')->toArray();
-    }
-
-    /**
-     * Retrieves a collection of group IDs associated with the specified user.
-     * Used for user sessions.
-     *
-     * @param  int  $userId  The ID of the user for which to fetch associated group IDs.
-     * @return Collection A collection of group IDs linked to the user.
-     */
-    public function getUserGroupIds($userId): Collection
-    {
-        return $this->group->whereHas('users', function ($query) use ($userId) {
-            $query->where('user_id', $userId);
-        })->get()->map(function ($item) {
-            return $item['id'];
-        });
     }
 }

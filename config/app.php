@@ -5,7 +5,6 @@ use App\Facades\DateHelper;
 use App\Facades\TranscriptionMapHelper;
 use App\Providers\AppServiceProvider;
 use App\Providers\Filament\AdminPanelProvider;
-use App\Providers\GroupEventServiceProvider;
 use App\Providers\HelpersServiceProvider;
 use App\Providers\InfrastructureServiceProvider;
 use App\Providers\SupportServiceProvider;
@@ -244,13 +243,11 @@ return [
          */
         AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
-        App\Providers\BroadcastServiceProvider::class,
         AdminPanelProvider::class,
         InfrastructureServiceProvider::class,
         SupportServiceProvider::class,
         HelpersServiceProvider::class,
         App\Providers\ViewServiceProvider::class,
-        GroupEventServiceProvider::class,
 
     ],
 

@@ -27,6 +27,7 @@ use App\Models\Group;
 use App\Services\Group\GroupService;
 use App\Services\Permission\CheckPermission;
 use Auth;
+use Illuminate\Http\RedirectResponse;
 use Redirect;
 use Throwable;
 use View;
@@ -62,7 +63,7 @@ class GroupController extends Controller
     /**
      * Store a newly created group.
      */
-    public function store(GroupFormRequest $request): \Illuminate\Http\RedirectResponse
+    public function store(GroupFormRequest $request): RedirectResponse
     {
         try {
             $this->groupService->storeGroup(Auth::user(), $request->all());
@@ -104,7 +105,7 @@ class GroupController extends Controller
     /**
      * Update group.
      */
-    public function update(Group $group, GroupFormRequest $request): \Illuminate\Http\RedirectResponse
+    public function update(Group $group, GroupFormRequest $request): RedirectResponse
     {
         if (! CheckPermission::handle('isOwner', $group)) {
             return Redirect::back();
@@ -118,7 +119,7 @@ class GroupController extends Controller
     /**
      * Delete group.
      */
-    public function destroy(Group $group): \Illuminate\Http\RedirectResponse
+    public function destroy(Group $group): RedirectResponse
     {
         if (! CheckPermission::handle('isOwner', $group)) {
             return Redirect::back();
@@ -128,8 +129,6 @@ class GroupController extends Controller
             $this->groupService->deleteGroup($group);
 
             DeleteGroupJob::dispatch($group);
-
-            event('group.deleted', $group->id);
 
             return Redirect::route('admin.groups.index')
                 ->with('success', t('Record has been scheduled for deletion and changes will take effect in a few minutes.'));

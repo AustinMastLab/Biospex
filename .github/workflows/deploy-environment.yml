@@ -13,10 +13,6 @@ on:
         description: 'GitHub environment and Deployer host: production or development'
         required: true
         type: string
-      vars_prefix:
-        description: 'Prefix of the Reverb repository variables: PROD or DEV'
-        required: true
-        type: string
 
 permissions:
   id-token: write
@@ -80,11 +76,6 @@ jobs:
 
       - name: Build assets
         run: yarn build
-        env:
-          VITE_REVERB_APP_KEY: ${{ vars[format('{0}_REVERB_APP_KEY', inputs.vars_prefix)] }}
-          VITE_REVERB_HOST: ${{ vars[format('{0}_REVERB_HOST', inputs.vars_prefix)] }}
-          VITE_REVERB_PORT: ${{ vars[format('{0}_REVERB_PORT', inputs.vars_prefix)] }}
-          VITE_REVERB_SCHEME: ${{ vars[format('{0}_REVERB_SCHEME', inputs.vars_prefix)] }}
 
       - name: Create deployment package
         run: |

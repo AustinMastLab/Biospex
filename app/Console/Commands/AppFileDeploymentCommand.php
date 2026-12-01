@@ -69,6 +69,7 @@ class AppFileDeploymentCommand extends Command
             $this->buildReplacementMap();
             $sourceFiles = $this->getSourceFiles();
             $processedFiles = $this->processFiles($sourceFiles);
+            $this->removeStaleFiles($sourceFiles);
             $this->createSupervisorDirectory();
 
             return CommandAlias::SUCCESS;
@@ -168,11 +169,8 @@ class AppFileDeploymentCommand extends Command
         $processed = $content;
 
         foreach ($this->replacements as $search => $replace) {
-            if ($replace !== null) {
-                // Allow empty string replacements for REVERB_DEBUG
-                if ($search === 'REVERB_DEBUG' || $replace !== '') {
-                    $processed = str_replace($search, $replace, $processed);
-                }
+            if ($replace !== null && $replace !== '') {
+                $processed = str_replace($search, $replace, $processed);
             }
         }
 
@@ -195,6 +193,30 @@ class AppFileDeploymentCommand extends Command
     private function getTargetPath($sourceFile): string
     {
         return Storage::path('supervisor').DIRECTORY_SEPARATOR.$sourceFile->getBasename();
+    }
+
+    /**
+     * Remove rendered configs whose template no longer exists (a program that was dropped), so Supervisor's
+     * `reread` and `update` stop and remove that program on the deploy.
+     */
+    private function removeStaleFiles(Collection $sourceFiles): void
+    {
+        $templates = $sourceFiles->map(fn ($file) => $file->getBasename())->all();
+
+        foreach (Storage::files('supervisor') as $file) {
+            if (! str_ends_with($file, '.conf') || in_array(basename($file), $templates, true)) {
+                continue;
+            }
+
+            if ($this->isDryRun) {
+                $this->line('Would remove '.basename($file).' (no template).');
+
+                continue;
+            }
+
+            Storage::delete($file);
+            $this->line('Removed '.basename($file).' (no template).');
+        }
     }
 
     /**
@@ -254,14 +276,7 @@ class AppFileDeploymentCommand extends Command
 
                 return [$field => $replacement];
             })
-            ->filter(function ($value, $key) {
-                // Allow empty strings for REVERB_DEBUG (when false/empty, it should be replaced with '')
-                if ($key === 'REVERB_DEBUG') {
-                    return $value !== null;
-                }
-
-                return $value !== null && $value !== '';
-            })
+            ->filter(fn ($value) => $value !== null && $value !== '')
             ->put('APP_CURRENT_PATH', $this->currentPath());
     }
 
@@ -295,10 +310,6 @@ class AppFileDeploymentCommand extends Command
                 $value = strtolower(str_replace('AWS_SQS_', '', $field));
 
                 return config('services.aws.sqs.'.$value);
-            }
-
-            if ($field === 'REVERB_DEBUG') {
-                return config('config.reverb_debug') ? '--debug' : '';
             }
 
             if (str_starts_with($field, 'PANOPTES_')) {

@@ -193,8 +193,8 @@ it('keeps apostrophes readable in the plain-text email', function () {
 
 it('keeps apostrophes readable in the other plain-text alert emails', function () {
     $errorAlert = (new ErrorAlert(new RuntimeException("Can't open the subject's image"), 0, 'php artisan queue:work'))->render();
-    $healthAlert = (new HealthCheckAlert(["Reverb isn't answering."]))->render();
+    $healthAlert = (new HealthCheckAlert(["The queue worker isn't running."]))->render();
 
     expect($errorAlert)->toContain("Can't open the subject's image")->not->toContain('&#039;')
-        ->and($healthAlert)->toContain("Reverb isn't answering.")->not->toContain('&#039;');
+        ->and($healthAlert)->toContain("The queue worker isn't running.")->not->toContain('&#039;');
 });

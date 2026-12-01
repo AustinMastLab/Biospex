@@ -6,8 +6,6 @@ return [
 
     'expedition_size' => 20000,
 
-    'reverb_debug' => env('REVERB_DEBUG', 0),
-
     'wedigbio_dashboard_rows' => env('WEDIGBIO_DASHBOARD_ROWS', 100),
 
     'panoptes_listener' => env('PANOPTES_LISTENER', 'prod-panoptes-pusher'),
@@ -235,6 +233,5 @@ return [
         'QUEUE_BIOSPEX_EVENT',
         'QUEUE_PUSHER_HANDLER',
         'QUEUE_WEDIGBIO_EVENT',
-        'REVERB_DEBUG',
     ],
 ];

@@ -38,7 +38,6 @@ it('restarts long-running processes after the release is published', function (s
 })->with([
     'Supervisor config reload' => 'supervisor:reload',
     'queue workers' => 'artisan:queue:restart',
-    'Reverb' => 'artisan:reverb:restart',
     'Panoptes listener' => 'supervisor:restart-panoptes-listener',
 ]);
 
@@ -77,13 +76,6 @@ it('uses the shared deploy tasks and reloads only its own Supervisor group', fun
         ->not->toContain("task('deploy:ci-artifacts'")
         ->not->toContain("task('deploy:verify-structure'");
 });
-it('lets Supervisor bring Reverb back after it stops', function () {
-    $config = parse_ini_file(resource_path('supervisor/reverb.conf'), true, INI_SCANNER_RAW);
-    $program = reset($config);
-
-    expect($program['autorestart'])->toBe('true');
-});
-
 it('clears Composer cache and disables it during remote dependency installation', function () {
     $contents = file_get_contents(base_path('deploy/custom.php'));
 

@@ -129,7 +129,6 @@ jobs:
     uses: ./.github/workflows/deploy-environment.yml
     with:
       environment: production
-      vars_prefix: PROD
     secrets: inherit
 
   create-release:
@@ -169,5 +168,4 @@ jobs:
     uses: ./.github/workflows/deploy-environment.yml
     with:
       environment: development
-      vars_prefix: DEV
     secrets: inherit

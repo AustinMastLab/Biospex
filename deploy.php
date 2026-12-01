@@ -141,7 +141,6 @@ task('deploy', [
     // replaced. A changed config makes `supervisorctl update` restart the group.
     'supervisor:reload',
     'artisan:queue:restart',
-    'artisan:reverb:restart',
     'supervisor:restart-panoptes-listener',
 
     'deploy:verify-structure', // Verify flat structure post-deploy

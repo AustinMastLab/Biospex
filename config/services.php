@@ -93,4 +93,12 @@ return [
             'InternetArchiveImageFetcher' => 5,
         ],
     ],
+
+    // Cloudflare Turnstile on the public registration and contact forms (App\Rules\Turnstile, <x-turnstile>).
+    // Locally and in tests these are Cloudflare's test keys, which always pass.
+    'turnstile' => [
+        'url' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
 ];

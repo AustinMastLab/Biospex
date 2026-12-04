@@ -57,6 +57,7 @@ describe('User Registration Tests', function () {
             'email' => $email,
             'password' => $password,
             'password_confirmation' => $password,
+            'cf-turnstile-response' => TURNSTILE_PASSING_TOKEN,
         ])->assertRedirect(route('verification.notice', absolute: false));
 
         $this->assertDatabaseHas('users', [
@@ -106,6 +107,7 @@ describe('Group Invite Registration Tests', function () {
             'email' => $invite->email, // Must match invite email
             'password' => $password,
             'password_confirmation' => $password,
+            'cf-turnstile-response' => TURNSTILE_PASSING_TOKEN,
         ])->assertRedirect(route('verification.notice', absolute: false));
 
         $this->assertDatabaseHas('users', [
@@ -146,6 +148,7 @@ describe('Group Invite Registration Tests', function () {
             'email' => $differentEmail, // Different email from invite
             'password' => $password,
             'password_confirmation' => $password,
+            'cf-turnstile-response' => TURNSTILE_PASSING_TOKEN,
         ]);
 
         $response->assertSessionHasErrors(['email']);

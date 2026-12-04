@@ -12,6 +12,7 @@ test('new users can register', function () {
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
+        'cf-turnstile-response' => TURNSTILE_PASSING_TOKEN,
     ]);
 
     $this->assertAuthenticated();

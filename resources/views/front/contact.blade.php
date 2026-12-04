@@ -59,6 +59,7 @@
                                   required>{{ old('message') }}</textarea>
                         <span class="invalid-feedback" role="alert">{{ $errors->first('message') }}</span>
                     </div>
+                    <x-turnstile/>
                     @include('common.cancel-submit-buttons')
                 </form>
             </div>

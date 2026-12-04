@@ -83,6 +83,13 @@ class AppServiceProvider extends ServiceProvider
         // API requests per minute per client IP (throttle:api). WeDigBio Reports pages through the
         // WeDigBio dashboard API in quick bursts when catching up, so keep this generous.
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(config('config.api.rate_limit'))->by($request->ip()));
+
+        // The visitor's address behind Cloudflare (its CF-Connecting-IP header), else the connecting address.
+        Request::macro('clientIp', fn (): ?string => $this->header('CF-Connecting-IP') ?: $this->ip());
+
+        // Registration and contact submissions per hour per visitor (throttle:public-forms), so a bot that gets
+        // past Turnstile still can't send many verification emails.
+        RateLimiter::for('public-forms', fn (Request $request) => Limit::perHour(10)->by($request->clientIp()));
     }
 
     /**

@@ -20,6 +20,8 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\Turnstile;
+
 /**
  * Class ContactFormRequest
  */
@@ -46,6 +48,7 @@ class ContactFormRequest extends Request
             'name' => 'required',
             'email' => 'required|min:4|max:32|email',
             'message' => 'required',
+            Turnstile::FIELD => [new Turnstile($this->clientIp())],
         ];
     }
 }

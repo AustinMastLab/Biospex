@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Facades\Http;
 use Livewire\Features\SupportTesting\Testable;
 use Tests\BrowserTestCase;
 use Tests\TestCase;
@@ -20,8 +22,21 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->beforeEach(function () {
         $this->withoutVite();
+
+        // Cloudflare Turnstile's check, as its test keys behave: the dummy token passes with an "always passes"
+        // secret (1x…), anything else fails. No test reaches Cloudflare.
+        Http::fake([
+            'challenges.cloudflare.com/turnstile/*' => fn (HttpRequest $request) => Http::response([
+                'success' => $request['response'] === TURNSTILE_PASSING_TOKEN && str_starts_with((string) $request['secret'], '1x'),
+            ]),
+        ]);
     })
     ->in('Feature');
+
+/**
+ * The token Cloudflare Turnstile's test site keys give the form; send it as cf-turnstile-response to pass the check.
+ */
+const TURNSTILE_PASSING_TOKEN = 'XXXX.DUMMY.TOKEN.XXXX';
 
 // Browser tests (pestphp/pest-plugin-browser): see BrowserTestCase. Run `yarn build` first.
 pest()->extend(BrowserTestCase::class)

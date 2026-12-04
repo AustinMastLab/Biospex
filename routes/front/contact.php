@@ -1,4 +1,5 @@
 <?php
+
 /*
  * Copyright (C) 2015  Biospex
  * biospex@gmail.com
@@ -20,4 +21,4 @@
 use App\Http\Controllers\Front\ContactController;
 
 Route::get('contact', [ContactController::class, 'index'])->name('front.contact.index');
-Route::post('contact', [ContactController::class, 'create'])->name('front.contact.create');
+Route::post('contact', [ContactController::class, 'create'])->middleware('throttle:public-forms')->name('front.contact.create');

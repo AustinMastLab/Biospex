@@ -36,6 +36,7 @@ Route::middleware('guest')->group(function () {
         ->name('app.get.register');
 
     Route::post('register/{invite?}', [RegisteredUserController::class, 'store'])
+        ->middleware('throttle:public-forms')
         ->name('app.post.register');
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])

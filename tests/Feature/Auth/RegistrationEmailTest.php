@@ -32,6 +32,7 @@ test('registration triggers one verification email', function () {
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
+        'cf-turnstile-response' => TURNSTILE_PASSING_TOKEN,
     ]);
 
     $response->assertRedirect(route('verification.notice', absolute: false));

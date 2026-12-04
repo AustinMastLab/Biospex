@@ -76,6 +76,7 @@
                             @enderror
                         </div>
 
+                    <x-turnstile/>
                     @include('common.submit-button')
                 </form>
                 <div class="mt-4 text-center">

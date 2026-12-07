@@ -21,9 +21,11 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
+use Livewire\Features\SupportFileUploads\MissingFileUploadsTraitException;
 use Spatie\Honeypot\ProtectAgainstSpam;
 use Spatie\ResponseCache\Middlewares\CacheResponse;
 use Spatie\ResponseCache\Middlewares\DoNotCacheResponse;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -110,6 +112,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        // A file-upload call on a component without uploads only comes from a hand-built request (bots probing
+        // for upload holes, #686). Answer 400; HTTP exceptions aren't reported, so it sends no alert.
+        $exceptions->map(
+            MissingFileUploadsTraitException::class,
+            fn (MissingFileUploadsTraitException $e) => new BadRequestHttpException('This component does not accept file uploads.', $e)
+        );
+
         // Email reported errors, rate-limited; they are still logged as usual.
         $exceptions->report(function (Throwable $e) {
             app(ErrorAlertService::class)->report($e);

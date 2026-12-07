@@ -22,6 +22,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Test Enforcement
+    |--------------------------------------------------------------------------
+    |
+    | Always include Boost's "Test Enforcement" guideline. Otherwise Boost
+    | counts tests with "artisan test --list-tests", which fails without
+    | Node on the PATH (the browser suite needs Playwright), so composer
+    | update's boost:update dropped the guideline from CLAUDE.md/AGENTS.md.
+    |
+    */
+
+    'enforce_tests' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Boost Project Rules
     |--------------------------------------------------------------------------
     |

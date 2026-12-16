@@ -35,3 +35,8 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Playwright 1.66's run-server exits when its stdin closes, and Pest's browser plugin (v4) starts it with
+      # stdin closed, so every browser test fails. Stay on 1.65 until the plugin handles it (#704).
+      - dependency-name: playwright
+        versions: ['>=1.66.0']

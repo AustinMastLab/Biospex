@@ -12,9 +12,9 @@
     {{-- Zoom, page selects and copying answers: the Alpine "expertReview" component (resources/js/expertReview.js). --}}
     <div x-data="expertReview">
 
-    <div class="row mt-5 justify-content-center">
+    <div class="row mt-5 justify-content-center align-items-start">
         {{ $reconciles->links() }}
-        <select name="pagination" id="pagination" class="form-control custom-select ml-2 a11y-form-control" style="width: 100px"
+        <select name="pagination" id="pagination" class="form-select ms-2 a11y-form-control" style="width: 100px"
                 aria-label="{{ t('Page') }}" @change="goToPage($event.target.value)" required>
             @foreach($reconciles->getUrlRange(1, $reconciles->total()) as $page => $url)
                 <option value="{{ $url }}" {{ $reconciles->url($reconciles->currentPage()) === $url ? ' selected=selected' : '' }}>{{ $page }}</option>
@@ -100,7 +100,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group m-auto">
+                    <div class="mb-3 m-auto">
                         <button type="submit"
                                 class="btn btn-primary text-uppercase mt-5">{{ t('Save') }}</button>
                     </div>
@@ -128,7 +128,7 @@
             @if(! empty($comments))
                 <div class="row" x-data="{ talk: false }">
                     <div class="text-center mx-auto my-4">
-                        <button type="button" class="btn btn-primary pl-4 pr-4 text-uppercase"
+                        <button type="button" class="btn btn-primary ps-4 pe-4 text-uppercase"
                                 @click="talk = ! talk"
                                 :aria-expanded="talk.toString()" aria-expanded="false" aria-controls="talk"
                         >{{ t('toggle talk comments') }}</button>
@@ -142,9 +142,9 @@
             @endif
         </div>
     </div>
-    <div class="row mt-5 justify-content-center">
+    <div class="row mt-5 justify-content-center align-items-start">
         {{ $reconciles->links() }}
-        <select name="pagination" id="pagination-bottom" class="form-control custom-select ml-2 a11y-form-control" style="width: 100px"
+        <select name="pagination" id="pagination-bottom" class="form-select ms-2 a11y-form-control" style="width: 100px"
                 aria-label="{{ t('Page') }}" @change="goToPage($event.target.value)" required>
             @foreach($reconciles->getUrlRange(1, $reconciles->total()) as $page => $url)
                 <option value="{{ $url }}" {{ $reconciles->url($reconciles->currentPage()) === $url ? ' selected=selected' : '' }}>{{ $page }}</option>

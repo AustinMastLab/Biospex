@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Bootstrap 4 behaviour kept after the move to Bootstrap 5.3 (#701)
+   Bootstrap 5 dropped or changed these; the pages were designed with them.
+   ========================================================================== */
+
+/* Bootstrap 5 underlines links by default; Bootstrap 4 didn't, and the site's own link styles assume that. */
+a {
+  text-decoration: none;
+}
+
+/* Bootstrap 4 gave every label a bottom margin; Bootstrap 5 only gives it to .form-label. */
+label {
+  margin-bottom: .5rem;
+}
+
+.form-check-label {
+  margin-bottom: 0;
+}
+
+/* Bootstrap 5 removed the jumbotron; components/cards.css styles it on top of these. */
+.jumbotron {
+  padding: 2rem 1rem;
+  margin-bottom: 2rem;
+  background-color: #e9ecef;
+  border-radius: .3rem;
+}
+
+@media (min-width: 576px) {
+  .jumbotron {
+    padding: 4rem 2rem;
+  }
+}
+
+/* Bootstrap 5 removed text-justify. */
+.text-justify {
+  text-align: justify !important;
+}
+
+/* Bootstrap 5 replaced .close (a text ×) with .btn-close (an SVG); the notice and modal close buttons keep the ×. */
+.close {
+  float: right;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  opacity: .5;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: #000;
+  opacity: .75;
+}
+
+.alert-dismissible .close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: .75rem 1.25rem;
+}
+
+.modal-header .close {
+  padding: 1rem;
+  margin: -1rem -1rem -1rem auto;
+}
+
+/* Bootstrap 5 underlines link buttons; Bootstrap 4 only did on hover (components/buttons.css). */
+.btn-link {
+  text-decoration: none;
+}
+
+/* Bootstrap 5 places dropdown menus with Popper (its JavaScript, not used here); Alpine opens them, so place them as Bootstrap 4 did. */
+.dropdown-menu {
+  top: 100%;
+  left: 0;
+}
+
+.dropdown-menu-end {
+  right: 0;
+  left: auto;
+}
+
+/* Bootstrap 5 draws hr at 25% opacity; the site's coloured rules (layout/base.css) need full colour. */
+hr.header,
+hr.white {
+  opacity: 1;
+}
+
+/* Bootstrap 4 padded every grid column; Bootstrap 5 pads only the direct children of a .row. Some columns sit outside a row (the floated card images). */
+:where(:is(.col, [class^="col-"], [class*=" col-"]):not([class*="col-form-label"], [class*="col-span"])) {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+/* Bootstrap 5's navbar has no side padding; Bootstrap 4's had 1rem. */
+.navbar {
+  --bs-navbar-padding-x: 1rem;
+}
+
+/* Bootstrap 4's spacing, which the layouts were sized for: 30px gutters (Bootstrap 5: 24px) and 1.25rem card padding (Bootstrap 5: 1rem). Rows with their own g-* gutter class keep it. */
+.container,
+.container-fluid,
+.row:where(:not([class^="g-"], [class*=" g-"], [class^="gx-"], [class*=" gx-"], [class^="gy-"], [class*=" gy-"])) {
+  --bs-gutter-x: 30px;
+}
+
+.card {
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-cap-padding-y: .75rem;
+  --bs-card-cap-padding-x: 1.25rem;
+}
+
+/* Bootstrap 5 tables paint each cell white in black text with .5rem padding; Bootstrap 4's were transparent, #212529 and .75rem. */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--bs-body-color);
+}
+
+.table > :not(caption) > * > * {
+  padding: .75rem;
+}
+
+.table-sm > :not(caption) > * > * {
+  padding: .3rem;
+}
+
+/* Bootstrap 5 gives every direct child of a .row full width and gutter padding; Bootstrap 4 only did that to columns.
+   Children that aren't columns (card wrappers, buttons) keep their own size, as before. The gutter is zeroed rather than the padding,
+   so a child's own padding (a .form-select, a .btn) still applies. */
+.row > :where(:not(.col, [class^="col-"], [class*=" col-"])) {
+  --bs-gutter-x: 0;
+  flex-shrink: 1;
+  width: auto;
+  max-width: none;
+}
+
+/* Bootstrap 4 alert padding, and its close button took the alert's text colour. */
+.alert {
+  --bs-alert-padding-x: 1.25rem;
+  --bs-alert-padding-y: .75rem;
+}
+
+.alert-dismissible .close {
+  color: inherit;
+}
+
+/* Bootstrap 4's form help text was a block of its own. */
+.form-text {
+  display: block;
+}
+
+/* Bootstrap 5's .form-select width: 100% beats the column width; the expedition workflow select keeps its 5/12 width. */
+@media (min-width: 576px) {
+  .form-select.col-sm-5 {
+    width: 41.666667%;
+  }
+}
+
+/* Bootstrap 5 floats legends, which takes them off the fieldset border and, in a .row fieldset, into the row; keep Bootstrap 4's. */
+legend {
+  float: none;
+  font-size: 1.5rem;
+}
+
+/* Bootstrap 5 draws its own checkboxes with a light #dee2e6 border; give them the same dark border as the site's form fields (components/forms.css) so they stay visible (WCAG 1.4.11). */
+.form-check-input {
+  border-color: #495057;
+}
+
+/* Tooltips (resources/js/tooltips.js): Bootstrap 5 leaves the arrow's placement to Popper; place it as Bootstrap 4 did, with room for it between tooltip and element. */
+.tooltip .tooltip-arrow {
+  position: absolute;
+}
+
+.tooltip.bs-tooltip-top {
+  padding-bottom: var(--bs-tooltip-arrow-height);
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow {
+  bottom: 0;
+}
+
+.tooltip.bs-tooltip-bottom {
+  padding-top: var(--bs-tooltip-arrow-height);
+}
+
+.tooltip.bs-tooltip-bottom .tooltip-arrow {
+  top: 0;
+}
+
+/* Bootstrap 4 spread the modal header: icon, centred title, close button at the right (components/modal.blade.php). */
+.modal-header {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* Bootstrap 4's selects had a fixed height; Bootstrap 5's stretch to the height of a flex row they sit in (the expert review page selector). */
+.form-select:where(:not([multiple], [size])) {
+  height: calc(1.5em + .75rem + 2px);
+}
+
+.form-select-sm:where(:not([multiple], [size])) {
+  height: calc(1.5em + .5rem + 2px);
+}
+
+/* Bootstrap 5 stops the page scrolling behind a modal from its JavaScript; modal.js adds this class instead, as Bootstrap 4 did. */
+.modal-open {
+  overflow: hidden;
+}
+
+/* Bootstrap 4 left more room for an alert's close button. */
+.alert-dismissible {
+  padding-right: 4rem;
+}
+
+/* Bootstrap 4 kept disabled page links white. */
+.pagination {
+  --bs-pagination-disabled-bg: #fff;
+}
+
+/* Bootstrap 5 clears the top margin of everything directly in a row, and of headings with an .h1 to .h6 class. Keep base.css's h3 margin. */
+.row > h3,
+h3:is(.h1, .h2, .h4, .h5, .h6) {
+  margin-top: 1.5rem;
+}
+
+/* The row rule above sets width: auto. Fields directly in a row still fill it. */
+.row > :where(.form-control, .form-select) {
+  width: 100%;
+}

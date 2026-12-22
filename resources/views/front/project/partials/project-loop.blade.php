@@ -4,7 +4,7 @@
         <hr>
         <div class="row card-body pb-2">
             <div class="col-12">
-                <div class="col-4 float-right">
+                <div class="col-4 float-end">
                     <img class="img-fluid" src="{{ $project->present()->show_logo }}" onerror="this.onerror=null;this.src='{{ config('config.missing_project_logo') }}'" alt="Card image cap">
                 </div>
                 <p class="smalltext">{{ $project->description_short }}</p>

@@ -8,12 +8,12 @@
         </div>
 
             <button type="button"
-                    class="sort-page mr-2 text-uppercase {{ $sort === 'title' ? 'active' : '' }}"
+                    class="sort-page me-2 text-uppercase {{ $sort === 'title' ? 'active' : '' }}"
                     wire:click="sortBy('title')"
                     wire:loading.attr="disabled"
                     wire:target="sortBy"
                     aria-label="{{ t('Sort projects by Title') }}">
-                <span class="mr-1 d-none"
+                <span class="me-1 d-none"
                       wire:loading.class.remove="d-none"
                       wire:target="sortBy"
                       aria-hidden="true">
@@ -23,12 +23,12 @@
             </button>
 
             <button type="button"
-                    class="sort-page ml-2 text-uppercase {{ $sort === 'group' ? 'active' : '' }}"
+                    class="sort-page ms-2 text-uppercase {{ $sort === 'group' ? 'active' : '' }}"
                     wire:click="sortBy('group')"
                     wire:loading.attr="disabled"
                     wire:target="sortBy"
                     aria-label="{{ t('Sort projects by Group') }}">
-                <span class="mr-1 d-none"
+                <span class="me-1 d-none"
                       wire:loading.class.remove="d-none"
                       wire:target="sortBy"
                       aria-hidden="true">
@@ -38,12 +38,12 @@
             </button>
 
             <button type="button"
-                    class="sort-page ml-2 text-uppercase {{ $sort === 'date' ? 'active' : '' }}"
+                    class="sort-page ms-2 text-uppercase {{ $sort === 'date' ? 'active' : '' }}"
                     wire:click="sortBy('date')"
                     wire:loading.attr="disabled"
                     wire:target="sortBy"
                     aria-label="{{ t('Sort projects by Date') }}">
-                <span class="mr-1 d-none"
+                <span class="me-1 d-none"
                       wire:loading.class.remove="d-none"
                       wire:target="sortBy"
                       aria-hidden="true">
@@ -76,7 +76,7 @@
          role="status"
          aria-live="polite">
         <div class="loader d-inline-block">
-            <span class="sr-only">{{ t('Loading projects') }}</span>
+            <span class="visually-hidden">{{ t('Loading projects') }}</span>
         </div>
     </div>
 </div>

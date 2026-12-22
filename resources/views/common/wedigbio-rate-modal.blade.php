@@ -1,7 +1,7 @@
 {{-- Chart built when the modal opens; see resources/js/charts/wedigbio-rate-chart.js. --}}
 <x-modal id="wedigbio-rate-modal" :title="t('WEDIGBIO RATE')" size="modal-xl">
     <x-slot:subtitle>
-        <span class="text-danger pl-2">{{ t('updates every 5 minutes') }}</span>
+        <span class="text-danger ps-2">{{ t('updates every 5 minutes') }}</span>
     </x-slot:subtitle>
 
     <div class="jumbotron box-shadow m-5">

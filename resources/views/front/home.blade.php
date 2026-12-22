@@ -14,7 +14,7 @@
     <header class="header home">
         <nav class="navbar navbar-expand-md">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
         <div class="container text-center">
@@ -37,7 +37,7 @@
     <section class="home-heading text-center" id="learn-more">
         <div class="container">
             <img class="img-fluid" src="/images/page/logo-tagline-action.png" alt="BIOSPEX: Lead Public Digitization Expeditions">
-            <p class="text-left mt-4">{{ t('BIOSPEX is a base camp for launching, advertising, and managing targeted
+            <p class="text-start mt-4">{{ t('BIOSPEX is a base camp for launching, advertising, and managing targeted
             efforts to digitize the world\'s 3 billion biodiversity research specimens in ways that involve the public.
             Such specimens include fish in jars, plants on sheets, fossils in drawers, insects on pins, and many other
             types. “Digitization” is a broad reference to creating digital data about the physical specimens and includes
@@ -147,7 +147,7 @@
                             <hr>
                             <div class="row card-body pb-2">
                                 <div class="col-12">
-                                    <div class="col-4 float-right">
+                                    <div class="col-4 float-end">
                                         <img class="img-fluid"
                                              src="{{ $expedition->project->present()->show_logo }}" onerror="this.onerror=null;this.src='{{ config('config.missing_project_logo') }}'"
                                              alt="{{ $expedition->project->present()->logo_alt }}">
@@ -208,7 +208,7 @@
                                      alt="{{ $expedition->present()->logo_alt }}">
                                 <div class="card-img-overlay">
                                     <h3 class="card-title text-center pt-4 expedition-card-title">{{ $expedition->title }}</h3>
-                                    <i class="card-info fas fa-info-circle fa-2x float-right"
+                                    <i class="card-info fas fa-info-circle fa-2x float-end"
                                        style="top: 20rem;"></i>
                                     <p>{{ $expedition->description }}</p>
                                 </div>

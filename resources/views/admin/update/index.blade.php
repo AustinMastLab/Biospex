@@ -18,7 +18,7 @@
                     @foreach($updates as $update)
                         <div class="card update">
                             <div class="card-header" id="heading{{ $update->id }}">
-                                <button type="button" class="update btn text-left p-0"
+                                <button type="button" class="update btn text-start p-0"
                                         @click="openUpdate = openUpdate === {{ $update->id }} ? null : {{ $update->id }}"
                                         :aria-expanded="(openUpdate === {{ $update->id }}).toString()"
                                         aria-expanded="false"

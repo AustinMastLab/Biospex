@@ -9,7 +9,7 @@
     <header id="header-img" style="background-image: url(/images/page-banners/banner-image-group.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -45,7 +45,7 @@
                 <form action="{{ route('front.events_team_user.store', [$team]) }}" method="post" role="form">
                     @csrf
                     @honeypot
-                    <div class="form-group {{ ($errors->has('nfn_user')) ? 'has-error' : '' }}">
+                    <div class="mb-3 {{ ($errors->has('nfn_user')) ? 'has-error' : '' }}">
                         <label for="name" class="col-form-label required">{{ t('Zooniverse Username') }}:</label>
                         @if($active)
                             <input type="text" class="form-control {{ ($errors->has('nfn_user')) ? 'is-invalid' : '' }} a11y-form-control"

@@ -12,7 +12,7 @@
     @include('common.favicon')
     <link href="https://fonts.googleapis.com/css?family=Raleway:400,700|Work+Sans:400,700" rel="stylesheet">
     <script src="https://kit.fontawesome.com/c840411e54.js" crossorigin="anonymous" SameSite="none Secure"></script>
-    @vite('resources/sass/front.scss')
+    @vite('resources/css/app.css')
     @stack('styles')
     @production
         @include('common.google-analytics')
@@ -56,7 +56,7 @@ sub footer -->
 <!-- Footer -->
 <footer class="page-footer font-small blue-grey lighten-5">
     <!-- Footer Links -->
-    <div class="container text-center text-md-left">
+    <div class="container text-center text-md-start">
 
         <!-- Grid row -->
         <div class="row mt-3 dark-grey-text align-items-center h-100">
@@ -66,7 +66,7 @@ sub footer -->
 
                 <!-- Content -->
                 <img src="/images/page/biospex_logo.svg" alt="BIOSPEX">
-                <p class="text-left small pt-2">{{ t("is funded by a grant from the National Science Foundation's Advances in Biological Informatics Program (Award Number 1458550). iDigBio is funded by grants from the National Science Foundation's Advancing Digitization of Biodiversity Collections Program (DBI-1115210 [2011-2018] and DBI-1547229 [2016-2021]). Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.") }}</p>
+                <p class="text-start small pt-2">{{ t("is funded by a grant from the National Science Foundation's Advances in Biological Informatics Program (Award Number 1458550). iDigBio is funded by grants from the National Science Foundation's Advancing Digitization of Biodiversity Collections Program (DBI-1115210 [2011-2018] and DBI-1547229 [2016-2021]). Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.") }}</p>
             </div>
             <!-- Grid column -->
             <div class="col-sm-1">
@@ -74,7 +74,7 @@ sub footer -->
             <!-- Grid column -->
             <div class="col-md-2 col-12 mx-auto mb-4">
                 <!-- Links -->
-                <h2 class="h6 text-uppercase font-weight-bold text-white">{{ t('About') }}</h2>
+                <h2 class="h6 text-uppercase fw-bold text-white">{{ t('About') }}</h2>
                 <hr class="white mb-2 mt-2 d-inline-block mx-auto" style="width:60px;">
                 <p>
                     <a href="{{ route('front.teams.index') }}">{{ t('Team') }}</a>
@@ -93,7 +93,7 @@ sub footer -->
             <!-- Grid column -->
             <!-- Grid column -->
             <div class="col-md-2  mx-auto mb-4">
-                <h2 class="h6 text-uppercase font-weight-bold text-white">{{ t('Content') }}</h2>
+                <h2 class="h6 text-uppercase fw-bold text-white">{{ t('Content') }}</h2>
                 <hr class="white mb-2 mt-2 d-inline-block mx-auto" style="width:60px;">
                 <p>
                     <a href="{{ route('front.projects.index') }}">{{ t('Projects') }}</a>

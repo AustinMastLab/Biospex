@@ -39,7 +39,7 @@
                         <li class="page-item disabled" aria-hidden="true"><span class="page-link">&hellip;</span></li>
                     @elseif($page === $current)
                         <li class="page-item active" aria-current="page">
-                            <span class="page-link">{{ $page }}<span class="sr-only"> ({{ t('current page') }})</span></span>
+                            <span class="page-link">{{ $page }}<span class="visually-hidden"> ({{ t('current page') }})</span></span>
                         </li>
                     @else
                         <li class="page-item">

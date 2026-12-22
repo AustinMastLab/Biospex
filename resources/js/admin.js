@@ -45,16 +45,6 @@ document.addEventListener('click', (event) => {
     closeModal('project-banner-modal');
 });
 
-// File inputs styled as Bootstrap custom files: show the chosen file's name in the label before the input.
-document.addEventListener('change', (event) => {
-    const input = event.target.closest('.custom-file-input');
-    const label = input?.previousElementSibling;
-    if (label?.classList.contains('custom-file-label')) {
-        label.classList.add('selected');
-        label.textContent = input.value.split('\\').pop();
-    }
-});
-
 // Rich text editor for the long description and mail message. Only loaded on pages with one.
 document.addEventListener('DOMContentLoaded', () => {
     const richTextAreas = document.querySelectorAll('textarea.textarea');

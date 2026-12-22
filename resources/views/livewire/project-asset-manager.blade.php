@@ -7,17 +7,15 @@
                     <label class="col-form-label"
                            for="assets[{{ $index }}][type]">{{ t('Type') }}</label>
                     <div class="input-group">
-                        <div class="input-group-prepend">
                             <span class="input-group-text btn btn-primary px-3 py-0"
                                   wire:click="addAsset"
                                   style="cursor: pointer;">
                                 <i class="fas fa-plus"></i>
                             </span>
-                        </div>
                         <select name="assets[{{ $index }}][type]"
                                 id="assets[{{ $index }}][type]"
                                 wire:model.defer="assets.{{ $index }}.type"
-                                class="form-control custom-select a11y-form-control {{ ($errors && isset($errors["assets.$index.type"])) ? 'is-invalid' : '' }}">
+                                class="form-select a11y-form-control {{ ($errors && isset($errors["assets.$index.type"])) ? 'is-invalid' : '' }}">
                             <option value="">None</option>
                             @foreach(config('config.project_assets') as $name)
                                 <option value="{{ $name }}">{{ $name }}</option>
@@ -25,13 +23,11 @@
                             <option value="Delete">Delete</option>
                         </select>
                         @if(count($assets) > 1)
-                            <div class="input-group-append">
                                 <span class="input-group-text btn btn-primary px-3 py-0"
                                       wire:click="removeAsset({{ $index }})"
                                       style="cursor: pointer;">
                                     <i class="fas fa-minus"></i>
                                 </span>
-                            </div>
                         @endif
                         <span class="invalid-feedback">{{ $errors && isset($errors["assets.$index.type"]) ? $errors["assets.$index.type"][0] : '' }}</span>
                     </div>

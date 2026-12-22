@@ -9,8 +9,8 @@
             @csrf
             <input type="hidden" name="entries" value="{{ old('entries', $inviteCount) }}">
             @livewire('group-invite-manager', ['invites' => $group->invites, 'group' => $group, 'errors' => $errors->toArray()])
-            <div class="form-group col-md-8 d-flex align-items-start justify-content-between mx-auto">
-                <button type="button" class="btn btn-primary mr-4 text-uppercase"
+            <div class="mb-3 col-md-8 d-flex align-items-start justify-content-between mx-auto">
+                <button type="button" class="btn btn-primary me-4 text-uppercase"
                         data-modal-dismiss>{{ t('Cancel') }}
                 </button>
                 <button type="submit" class="btn btn-primary text-uppercase">{{ t('Submit') }}</button>

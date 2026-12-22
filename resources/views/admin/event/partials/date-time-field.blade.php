@@ -23,7 +23,7 @@
        value="{{ $dateValue }}"
        required>
 <select id="{{ $name }}_time" name="{{ $name }}_time"
-        class="form-control custom-select mt-2 {{ $invalid }} a11y-form-control"
+        class="form-select mt-2 {{ $invalid }} a11y-form-control"
         aria-label="{{ $label }} {{ t('Time') }}"
         required>
     <option value="" disabled hidden {{ blank($timeValue) ? 'selected' : '' }}>{{ t('Time') }}</option>

@@ -10,7 +10,7 @@
     <header style="background-image: url(/images/page-banners/banner-field.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -26,7 +26,7 @@
                     @csrf
                     @honeypot
                     <input type="hidden" name="token" value="{{ $request->route('token') }}">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="email" class="col-form-label required">{{ t('Email') }}:</label>
                         <input type="email" class="form-control @error('email') is-invalid @enderror a11y-form-control"
                                id="email" name="email"
@@ -38,7 +38,7 @@
                             </span>
                         @enderror
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="password" class="col-form-label required">{{ t('Password') }}:</label>
                         <input type="password" class="form-control @error('password') is-invalid @enderror a11y-form-control"
                                id="password" name="password"
@@ -50,7 +50,7 @@
                                     </span>
                         @enderror
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="password_confirmation" class="col-form-label required">{{ t('Confirm Password') }}:</label>
                         <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror a11y-form-control"
                                id="password_confirmation" name="password_confirmation"

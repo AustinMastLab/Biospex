@@ -47,7 +47,7 @@ class ImageController extends Controller
 
         if (Request::has('url-view')) {
             // Escaped, and wrapping anywhere so a long URL stays inside the dialog on a phone.
-            return '<p class="text-left px-3 mb-0 user-select-all" style="overflow-wrap: anywhere;">'.e($url).'</p>';
+            return '<p class="text-start px-3 mb-0 user-select-all" style="overflow-wrap: anywhere;">'.e($url).'</p>';
         }
 
         $thumb = $this->thumbnail->getThumbnail(urldecode($url));

@@ -17,7 +17,7 @@
                     @csrf
                     <div class="col-12">
                         <h1 class="page-title text-center content-header mb-4 text-uppercase">{{ t('Edit Group') }}</h1>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="title" class="col-form-label required">{{ t('Title') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('title')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="title" name="title"
@@ -25,10 +25,10 @@
                             <span class="invalid-feedback">{{ $errors->first('title') }}</span>
                         </div>
                     </div>
-                    <div class="form-group col-sm-6">
+                    <div class="mb-3 col-sm-6">
                         <label for="user_id" class="col-form-label required">{{ t('Owner') }}:</label>
                         <select name="user_id" id="user_id"
-                                class="form-control custom-select {{ ($errors->has('user_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                class="form-select {{ ($errors->has('user_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                 required>
                             @foreach($users as $key => $name)
                                 <option {{ $key == old('user_id', $group->owner->id) ?

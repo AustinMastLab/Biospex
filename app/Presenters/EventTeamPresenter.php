@@ -42,7 +42,7 @@ class EventTeamPresenter extends Presenter
                 data-hover="tooltip"
                 data-clipboard-text="'.e($url).'">
                 <i class="fas fa-clipboard align-middle" aria-hidden="true"></i>
-                <span class="sr-only">'.$srText.'</span>
+                <span class="visually-hidden">'.$srText.'</span>
                 <span class="align-middle">'.$visibleText.'</span>
             </button>';
     }

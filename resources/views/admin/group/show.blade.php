@@ -23,7 +23,7 @@
                         <table id="members-tbl" class="table table-striped table-bordered data-table">
                             <thead>
                             <tr>
-                                <th scope="col" style="width: 5%"><span class="sr-only">{{ t('Remove') }}</span></th>
+                                <th scope="col" style="width: 5%"><span class="visually-hidden">{{ t('Remove') }}</span></th>
                                 <th scope="col">{{ t('Member') }}</th>
                             </tr>
                             </thead>

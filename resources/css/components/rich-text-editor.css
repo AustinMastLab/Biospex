@@ -43,8 +43,8 @@
 }
 
 .rte-button.is-active {
-  background-color: $brand-red;
-  border-color: $brand-red;
+  background-color: var(--brand-red);
+  border-color: var(--brand-red);
   color: #ffffff;
 }
 

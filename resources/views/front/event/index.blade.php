@@ -9,7 +9,7 @@
     <header id="header-img" style="background-image: url(/images/page-banners/banner-image-group.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -19,7 +19,7 @@
 @section('content')
     <h1 class="page-title text-center pt-4 text-uppercase">{{ t('Biospex Events') }}</h1>
     <hr class="header mx-auto" style="width:300px;">
-    <h2 class="sr-only">{{ t('Events list') }}</h2>
+    <h2 class="visually-hidden">{{ t('Events list') }}</h2>
     <canvas id="event-conffeti" style="z-index: -1; position:fixed; top:0;left:0; display: none;"></canvas>
     <livewire:front.events-index />
     @include('common.scoreboard')

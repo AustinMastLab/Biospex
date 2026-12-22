@@ -22,7 +22,7 @@
                     </div>
                     <div class="mx-auto mt-5">
                         <a href="{{ route('admin.groups.create') }}" type="submit"
-                           class="btn btn-primary pl-4 pr-4">{{ t('New Group') }}</a>
+                           class="btn btn-primary ps-4 pe-4">{{ t('New Group') }}</a>
                     </div>
                 </div>
             </div>
@@ -37,7 +37,7 @@
                     </div>
                     <div class="mx-auto mt-5">
                         <a href="{{ route('admin.events.create') }}" type="submit"
-                           class="btn btn-primary pl-4 pr-4">{{ t('New Event') }}</a>
+                           class="btn btn-primary ps-4 pe-4">{{ t('New Event') }}</a>
                     </div>
                 </div>
             </div>

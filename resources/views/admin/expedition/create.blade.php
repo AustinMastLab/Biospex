@@ -18,7 +18,7 @@
                 <div class="card white box-shadow pt-2 pb-5 my-5 p-sm-5">
                     <div class="col-12">
                         <h2 class="text-center content-header mb-4 text-uppercase">{{ t('Create Expedition') }}</h2>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="title" class="col-form-label required">{{ t('Title') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('title')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="title" name="title"
@@ -26,7 +26,7 @@
                             <span class="invalid-feedback">{{ $errors->first('title') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="description" class="col-form-label required">{{ t('Description') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('description')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -35,7 +35,7 @@
                             <span class="invalid-feedback">{{ $errors->first('description') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="keywords" class="col-form-label required">{{ t('Keywords') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('keywords')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="keywords" name="keywords" placeholder="{{ t('Separated by commas') }}"
@@ -43,21 +43,21 @@
                             <span class="invalid-feedback">{{ $errors->first('keywords') }}</span>
                         </div>
 
-                        <div class="form-row mt-4">
-                            <div class="form-group col-sm-6 mt-4">
+                        <div class="row gx-2 mt-4">
+                            <div class="mb-3 col-sm-6 mt-4">
                                 @livewire('image-upload', ['modelType' => 'Expedition', 'fieldName' => 'logo_path', 'maxSize' => 5120], key('logo-upload-create'))
                                 @livewire('expedition-manager', ['logo_path' => old('logo_path'), 'expeditionUuid' => null, 'projectUuid' => $project->uuid], key('expedition-manager-create'))
                             </div>
-                            <div class="form-group col-sm-6">
+                            <div class="mb-3 col-sm-6">
                                 <img class="img-fluid" style="display: inline; width: 100px; height: 100px;"
                                      src="{{ expedition_default_logo() }}" alt="logo"/>
                             </div>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="workflow-id" class="col-form-label col-12 required">{{ t('Workflows') }}
                                 :</label>
                             <select name="workflow_id" id="workflow-id"
-                                    class="form-control custom-select col-sm-5 {{ ($errors->has('workflow_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                    class="form-select col-sm-5 {{ ($errors->has('workflow_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                     required>
                                 @foreach($workflowOptions as $key => $name)
                                     <option value="{{ $key }}" {{ $key == old('workflow_id') ? ' selected=selected' : '' }}>{{ $name }}</option>

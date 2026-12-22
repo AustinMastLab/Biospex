@@ -197,7 +197,7 @@ li.nav-btn .nav-link {
 }
 
 #hamburger-9.is-active .line:nth-child(1) {
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   -webkit-transform: translateY(13px);
   -ms-transform: translateY(13px);
   -o-transform: translateY(13px);
@@ -205,7 +205,7 @@ li.nav-btn .nav-link {
 }
 
 #hamburger-9.is-active .line:nth-child(3) {
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   -webkit-transform: translateY(-13px) rotate(90deg);
   -ms-transform: translateY(-13px) rotate(90deg);
   -o-transform: translateY(-13px) rotate(90deg);
@@ -229,7 +229,7 @@ li.nav-btn {
 }
 
 li.nav-btn:hover {
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   color: white;
 }
 
@@ -248,8 +248,8 @@ li.nav-btn.show {
   }
 
   li.nav-btn:hover {
-    background-color: $brand-red; /* red -- link or call to action color */
-    border-color: $brand-red;
+    background-color: var(--brand-red); /* red -- link or call to action color */
+    border-color: var(--brand-red);
     color: white;
   }
 }
@@ -267,12 +267,12 @@ a.skip-link {
   transition: transform 0.15s ease-in-out;
 
   background-color: #ffffff;
-  color: $brand-red;
+  color: var(--brand-red);
 
   padding: 0.75rem 1rem;
   z-index: 10000;
 
-  border: 2px solid $brand-red;
+  border: 2px solid var(--brand-red);
   border-radius: 0.25rem;
 
   text-decoration: underline;
@@ -283,7 +283,7 @@ a.skip-link:focus-visible {
   transform: translateY(0);
   position: fixed;
 
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   color: #ffffff;
   border-color: #ffffff;
 

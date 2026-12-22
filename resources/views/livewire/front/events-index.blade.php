@@ -14,18 +14,18 @@
                  style="display: none;"
                  role="status">
                 <i class="fas fa-spinner fa-spin color-action" aria-hidden="true"></i>
-                <span class="sr-only">{{ t('Loading events') }}</span>
+                <span class="visually-hidden">{{ t('Loading events') }}</span>
             </div>
         </div>
 
         <div class="mb-3">
             <button type="button"
-                    class="sort-page mr-2 text-uppercase"
+                    class="sort-page me-2 text-uppercase"
                     wire:click="sortBy('title')"
                     wire:loading.attr="disabled"
                     wire:target="sortBy"
                     aria-label="{{ t('Sort events by Title') }}">
-                <span class="mr-1 d-none"
+                <span class="me-1 d-none"
                       wire:loading.class.remove="d-none"
                       wire:target="sortBy"
                       aria-hidden="true">
@@ -36,12 +36,12 @@
 
             @if($projectId === null)
                 <button type="button"
-                        class="sort-page ml-2 text-uppercase"
+                        class="sort-page ms-2 text-uppercase"
                         wire:click="sortBy('project')"
                         wire:loading.attr="disabled"
                         wire:target="sortBy"
                         aria-label="{{ t('Sort events by Project') }}">
-                    <span class="mr-1 d-none"
+                    <span class="me-1 d-none"
                           wire:loading.class.remove="d-none"
                           wire:target="sortBy"
                           aria-hidden="true">
@@ -52,12 +52,12 @@
             @endif
 
             <button type="button"
-                    class="sort-page ml-2 text-uppercase"
+                    class="sort-page ms-2 text-uppercase"
                     wire:click="sortBy('date')"
                     wire:loading.attr="disabled"
                     wire:target="sortBy"
                     aria-label="{{ t('Sort events by Date') }}">
-                <span class="mr-1 d-none"
+                <span class="me-1 d-none"
                       wire:loading.class.remove="d-none"
                       wire:target="sortBy"
                       aria-hidden="true">
@@ -91,7 +91,7 @@
          role="status"
          aria-live="polite">
         <div class="loader d-inline-block">
-            <span class="sr-only">{{ t('Loading events') }}</span>
+            <span class="visually-hidden">{{ t('Loading events') }}</span>
         </div>
     </div>
 </div>

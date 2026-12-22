@@ -20,13 +20,13 @@
                         {!! method_field('put') !!}
                         @csrf
                         <input type="hidden" name="user_id" value="{{ old('user_id', $bingo->user_id)  }}">
-                        <div class="form-group">
+                        <div class="mb-3">
                             <div class="col-12 p-0">
                                 <label for="project_id" class="col-form-label required">{{ t('Project') }}:</label>
                             </div>
                             <div class="col-6 p-0">
                                 <select name="project_id" id="project_id"
-                                        class="form-control custom-select {{ ($errors->has('project_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                        class="form-select {{ ($errors->has('project_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                         required>
                                     @foreach($projects as $key => $title)
                                         <option {{ $key == old('project_id', $bingo->project_id) ?
@@ -35,7 +35,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="title" class="col-form-label required">{{ t('Title') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('title')) ? 'is-invalid' : '' }} a11y-form-control"
                                    pattern=".{5,20}" title="5 to 20 characters"
@@ -44,7 +44,7 @@
                                    placeholder="Between 5 and 20 characters" required>
                             <span class="invalid-feedback">{{ $errors->first('title') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="directions" class="col-form-label required">{{ t('Directions') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('directions')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -55,7 +55,7 @@
                             <span class="invalid-feedback">{{ $errors->first('directions') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="contact" class="col-form-label required">{{ t('Contact') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('contact')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="contact" name="contact" title="Email" placeholder="Email"
@@ -63,7 +63,7 @@
                             <span class="invalid-feedback">{{ $errors->first('contact') }}</span>
                         </div>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label class="col-form-label required">{{ t('Words') }}:</label>
                                 @include('admin.bingo.partials.words', ['words' => null])
                             </div>

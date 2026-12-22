@@ -3,7 +3,7 @@
     Managed mode: most visitors see only a short automatic check. The site key is public and comes from
     config('services.turnstile.site_key'); locally and in tests it is one of Cloudflare's test keys.
 --}}
-<div class="form-group text-center">
+<div class="mb-3 text-center">
     <div class="cf-turnstile d-inline-block" data-sitekey="{{ config('services.turnstile.site_key') }}"
          data-theme="light" data-language="auto"></div>
     @error(\App\Rules\Turnstile::FIELD)

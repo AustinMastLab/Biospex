@@ -6,7 +6,7 @@
                  alt="{{ $expedition->present()->logo_alt }}">
             <div class="card-img-overlay">
                 <h3 class="card-title expedition-card-title text-center pt-3">{{ $expedition->title }}</h3>
-                <i class="card-info fas fa-info-circle float-right"></i>
+                <i class="card-info fas fa-info-circle float-end"></i>
                 <p>{{ $expedition->description }}</p>
             </div>
         </div>
@@ -14,7 +14,7 @@
         <div class="card-body card-body-img-top white text-center">
             <div class="d-flex justify-content-between">
                 <div class="col-12">
-                    <ul class="text text-left">
+                    <ul class="text text-start">
                         <li>
                             <small>{{ $expedition->stat->local_transcriptions_completed }} {{ t('Digitizations') }}</small>
                         </li>

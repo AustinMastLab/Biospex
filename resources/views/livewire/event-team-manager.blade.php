@@ -6,7 +6,6 @@
             <label class="col-form-label" for="{{ $teamTitleId }}">{{ t('Team Title') }}</label>
 
             <div class="input-group">
-                <div class="input-group-prepend">
                     <button
                             type="button"
                             class="input-group-text btn btn-primary px-3 py-0"
@@ -15,9 +14,8 @@
                             aria-label="{{ t('Add team') }}"
                     >
                         <i class="fas fa-plus" aria-hidden="true"></i>
-                        <span class="sr-only">{{ t('Add team') }}</span>
+                        <span class="visually-hidden">{{ t('Add team') }}</span>
                     </button>
-                </div>
 
                 <input
                         type="text"
@@ -31,7 +29,6 @@
                 >
 
                 @if(count($teams) > 1)
-                    <div class="input-group-append">
                         <button
                                 type="button"
                                 class="input-group-text btn btn-primary px-3 py-0"
@@ -40,9 +37,8 @@
                                 aria-label="{{ t('Remove team') }}"
                         >
                             <i class="fas fa-minus" aria-hidden="true"></i>
-                            <span class="sr-only">{{ t('Remove team') }}</span>
+                            <span class="visually-hidden">{{ t('Remove team') }}</span>
                         </button>
-                    </div>
                 @endif
 
                 <span class="invalid-feedback">

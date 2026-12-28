@@ -17,13 +17,13 @@
                           enctype="multipart/form-data">
                         @csrf
                         <input type="hidden" id="entries" name="entries" value="{{ old('entries', 1) }}">
-                        <div class="form-row">
-                            <div class="form-group col-sm-6">
+                        <div class="row gx-2">
+                            <div class="mb-3 col-sm-6">
                                 <label for="group_id"
                                        class="col-form-label required">{{ t('Group') }}
                                     :</label>
                                 <select name="group_id" id="group_id"
-                                        class="form-control custom-select {{ ($errors->has('group_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                        class="form-select {{ ($errors->has('group_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                         required>
                                     <option value="">{{ t('Select Group') }}</option>
                                     @foreach($groupOptions as $key => $name)
@@ -37,7 +37,7 @@
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="title" class="col-form-label required">{{ t('Title') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('title')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -47,7 +47,7 @@
                             <span class="invalid-feedback">{{ $errors->first('title') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="contact" class="col-form-label required">{{ t('Contact') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('contact')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -57,7 +57,7 @@
                             <span class="invalid-feedback">{{ $errors->first('contact') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="contact_email" class="col-form-label required">{{ t('Contact Email') }}
                                 :</label>
                             <input type="email"
@@ -68,7 +68,7 @@
                             <span class="invalid-feedback">{{ $errors->first('contact_email') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="contact_title"
                                    class="col-form-label {{ ($errors->has('contact_title')) ? 'is-invalid' : '' }} required">
                                 {{ t('Contact Title') }}
@@ -81,7 +81,7 @@
                             <span class="invalid-feedback">{{ $errors->first('contact_title') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="organization" class="col-form-label">{{ t('Organization') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('organization')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -91,9 +91,9 @@
                             <span class="invalid-feedback">{{ $errors->first('organization') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="organization_website"
-                                   class="col-form-label pl-0 {{ ($errors->has('organization_website')) ? 'is-invalid' : '' }}">
+                                   class="col-form-label ps-0 {{ ($errors->has('organization_website')) ? 'is-invalid' : '' }}">
                                 {{ t('Organization Website') }}
                                 :</label>
                             <input type="url"
@@ -104,7 +104,7 @@
                             <span class="invalid-feedback">{{ $errors->first('organization_website') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="project_partners" class="col-form-label">{{ t('Project Partners') }}:</label>
                             <textarea id="project_partners" name="project_partners"
                                       class="form-control {{ ($errors->has('project_partners')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -112,7 +112,7 @@
                             <span class="invalid-feedback">{{ $errors->first('project_partners') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="funding_source" class="col-form-label">{{ t('Funding Source') }}:</label>
                             <textarea id="funding_source" name="funding_source"
                                       class="form-control {{ ($errors->has('funding_source')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -120,7 +120,7 @@
                             <span class="invalid-feedback">{{ $errors->first('funding_source') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="description_short" class="col-form-label required">{{ t('Short Description') }}
                                 :</label>
                             <input type="text"
@@ -130,7 +130,7 @@
                             <span class="invalid-feedback">{{ $errors->first('description_short') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="description_long" class="col-form-label required">{{ t('Long Description') }}
                                 :</label>
                             <textarea id="description_long" name="description_long"
@@ -139,7 +139,7 @@
                             <span class="invalid-feedback">{{ $errors->first('description_long') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="incentives" class="col-form-label">{{ t('Incentives') }}:</label>
                             <textarea id="incentives" name="incentives"
                                       class="form-control {{ ($errors->has('incentives')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -147,7 +147,7 @@
                             <span class="invalid-feedback">{{ $errors->first('incentives') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="geographic_scope" class="col-form-label">{{ t('Geographic Scope') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('geographic_scope')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -156,7 +156,7 @@
                             <span class="invalid-feedback">{{ $errors->first('geographic_scope') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="taxonomic_scope" class="col-form-label">{{ t('Taxonomic Scope') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('taxonomic_scope')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -165,7 +165,7 @@
                             <span class="invalid-feedback">{{ $errors->first('taxonomic_scope') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="temporal_scope" class="col-form-label">{{ t('Temporal Scope') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('temporal_scope')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -174,7 +174,7 @@
                             <span class="invalid-feedback">{{ $errors->first('temporal_scope') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="keywords" class="col-form-label required">{{ t('Keywords') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('keywords')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="keywords" name="keywords"
@@ -182,7 +182,7 @@
                             <span class="invalid-feedback">{{ $errors->first('keywords') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="blog_url" class="col-form-label">{{ t('Project Blog') }}:</label>
                             <input type="url"
                                    class="form-control {{ ($errors->has('blog_url')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -193,7 +193,7 @@
                             <span class="invalid-feedback">{{ $errors->first('blog_url') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="facebook" class="col-form-label">{{ t('Facebook') }}:</label>
                             <input type="url"
                                    class="form-control {{ ($errors->has('facebook')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -204,7 +204,7 @@
                             <span class="invalid-feedback">{{ $errors->first('facebook') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="twitter" class="col-form-label">{{ t('Twitter') }}:</label>
                             <input type="url"
                                    class="form-control {{ ($errors->has('twitter')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -215,7 +215,7 @@
                             <span class="invalid-feedback">{{ $errors->first('twitter') }}</span>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="language_skills" class="col-form-label">{{ t('Language Skills Required') }}
                                 :</label>
                             <input type="text"
@@ -226,25 +226,25 @@
                             <span class="invalid-feedback">{{ $errors->first('language_skills') }}</span>
                         </div>
 
-                        <div class="form-row mt-4">
-                            <div class="form-group col-sm-6 mt-4">
+                        <div class="row gx-2 mt-4">
+                            <div class="mb-3 col-sm-6 mt-4">
                                 @livewire('image-upload', ['modelType' => 'Project', 'fieldName' => 'logo_path', 'maxSize' => 5120], key('logo-upload-create'))
                                 @livewire('project-manager', ['logo_path' => old('logo_path'), 'projectUuid' => null], key('project-manager-create'))
                             </div>
-                            <div class="form-group col-sm-6">
+                            <div class="mb-3 col-sm-6">
                                 <img class="img-fluid" style="display: inline; width: 100px; height: 100px;"
                                      src="{{ project_default_logo() }}" alt="{{ t('Project logo placeholder') }}"/>
                             </div>
                         </div>
 
-                        <div class="form-row mt-4">
-                            <div class="form-group col-sm-6">
+                        <div class="row gx-2 mt-4">
+                            <div class="mb-3 col-sm-6">
                                 <label for="banner-file" class="col-form-label">{{ t('Banner File') }}:</label>
                                 <input type="text" class="form-control a11y-form-control" id="banner-file" name="banner_file"
                                        value="{{ old('banner_file', project_banner_file_name()) }}"
                                        readonly>
                             </div>
-                            <div class="form-group col-sm-4 pt-3">
+                            <div class="mb-3 col-sm-4 pt-3">
                                 <button type="button"
                                         class="btn btn-link p-0"
                                         data-modal-target="#project-banner-modal"
@@ -259,7 +259,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <span class="col-form-label d-block">{{ t('Resources') }}:</span>
                             <div class="controls col-sm-12">
                                 @include('admin.project.partials.assets')

@@ -70,11 +70,13 @@ function show(element) {
     tip.id = 'tooltip-' + Math.random().toString(36).slice(2);
     tip.className = 'tooltip bs-tooltip-top show';
     tip.setAttribute('role', 'tooltip');
+    // Bootstrap 5 leaves positioning to Popper: position it before measuring, so it shrinks to its text.
+    tip.style.position = 'absolute';
 
     const arrow = document.createElement('div');
-    arrow.className = 'arrow';
+    arrow.className = 'tooltip-arrow';
     const inner = document.createElement('div');
-    inner.className = 'tooltip-inner' + (element.dataset.html === 'true' ? ' text-left' : '');
+    inner.className = 'tooltip-inner' + (element.dataset.html === 'true' ? ' text-start' : '');
     inner.textContent = text;
     tip.append(arrow, inner);
     document.body.appendChild(tip);
@@ -87,7 +89,6 @@ function show(element) {
     tip.classList.toggle('bs-tooltip-bottom', !above);
 
     const left = Math.min(Math.max(4, box.left + box.width / 2 - tipBox.width / 2), window.innerWidth - tipBox.width - 4);
-    tip.style.position = 'absolute';
     tip.style.top = `${window.scrollY + (above ? box.top - tipBox.height : box.bottom)}px`;
     tip.style.left = `${window.scrollX + left}px`;
     arrow.style.left = `${Math.min(Math.max(6, box.left + box.width / 2 - left - 6), tipBox.width - 18)}px`;

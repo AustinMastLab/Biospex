@@ -13,7 +13,7 @@
                     aria-label="{{ t('Email') }} {{ $team->present()->full_name }}"
                 >
                     <i class="fas fa-envelope fa-2x" aria-hidden="true"></i>
-                    <span class="sr-only">{{ t('Email') }} {{ $team->present()->full_name }}</span>
+                    <span class="visually-hidden">{{ t('Email') }} {{ $team->present()->full_name }}</span>
                 </a>
             </div>
         </div>

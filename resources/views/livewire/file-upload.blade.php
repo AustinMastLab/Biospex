@@ -1,5 +1,5 @@
 <div>
-    <div class="form-group">
+    <div class="mb-3">
         <label for="file"
                class="form-label">{{ $fieldName ? ucfirst(str_replace('_', ' ', $fieldName)) : 'File' }}</label>
         <input type="file"

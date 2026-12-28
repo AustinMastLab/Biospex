@@ -5,8 +5,7 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/sass/front.scss',
-                'resources/sass/admin.scss',
+                'resources/css/app.css',
                 'resources/js/front-app.js',
                 'resources/js/admin-app.js',
                 'resources/js/livewire/index.js',
@@ -21,15 +20,6 @@ export default defineConfig({
             refresh: true,
         }),
     ],
-    css: {
-        preprocessorOptions: {
-            scss: {
-                // Bootstrap 4's Sass predates the module system; don't repeat its deprecation warnings.
-                quietDeps: true,
-                silenceDeprecations: ['import'],
-            },
-        },
-    },
     build: {
         // The admin bundle carries the rich text editor.
         chunkSizeWarningLimit: 1000,

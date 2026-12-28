@@ -113,7 +113,7 @@ h1.project-wide {
   width: 500px;
   height: 500px;
   background-color: #ffffff;
-  border: 2px solid $brand-red;
+  border: 2px solid var(--brand-red);
   background-size: cover;
   border-radius: 50%;
   margin: 0 auto;
@@ -162,7 +162,7 @@ h1.project-wide {
   width: 70px;
   height: 70px;
   padding: 0;
-  border: 2px solid $brand-red;
+  border: 2px solid var(--brand-red);
   border-radius: 50%;
   background-color: #ffffff;
   color: #4b5563;
@@ -177,7 +177,7 @@ h1.project-wide {
 #external-carousel-btns .carousel-step-button:hover,
 #external-carousel-btns .carousel-step-button.active,
 #external-carousel-btns .carousel-step-button[aria-current="true"] {
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   color: #ffffff;
 }
 
@@ -188,12 +188,12 @@ h1.project-wide {
 #external-carousel-btns .carousel-step-button:focus-visible {
   box-shadow:
     0 0 0 3px rgba(255, 255, 255, 0.95),
-    0 0 0 6px rgba($brand-red, 0.65),
+    0 0 0 6px rgb(200 63 41 / 0.65),
     0 0 10px rgba(0, 0, 0, .25);
 }
 
 .circle-slider h3 {
-  color: $brand-red;
+  color: var(--brand-red);
   font-size: 1.4375rem;
   text-transform: uppercase;
 }
@@ -249,7 +249,7 @@ h1.project-wide {
   height: 82px;
   padding: 0;
   border-radius: 50%;
-  border: 2px solid $brand-red;
+  border: 2px solid var(--brand-red);
   background-color: #fff;
   color: #3f5368;
   font-size: 2.25rem;
@@ -262,7 +262,7 @@ h1.project-wide {
 
 .carousel-step-button.active,
 .carousel-step-button[aria-current="true"] {
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   color: #fff;
 }
 

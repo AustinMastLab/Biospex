@@ -7,7 +7,7 @@
                 <div class="card-header" id="heading{{ $faq->id }}">
                     <button
                             id="faq-button-{{ $faq->id }}"
-                            class="faq btn text-left d-block w-100"
+                            class="faq btn text-start d-block w-100"
                             type="button"
                             @click="openFaq = openFaq === {{ $faq->id }} ? null : {{ $faq->id }}"
                             :aria-expanded="(openFaq === {{ $faq->id }}).toString()"

@@ -12,13 +12,13 @@
     <div class="row">
         <div class="col-sm-8 offset-md-2 text-center">
                 <a href="{{ route('admin.bingos.create') }}" type="submit"
-                   class="btn btn-primary my-4 ml-2 text-uppercase"><i class="fas fa-plus-circle"></i> {{ t('New Bingo') }}</a>
+                   class="btn btn-primary my-4 ms-2 text-uppercase"><i class="fas fa-plus-circle"></i> {{ t('New Bingo') }}</a>
         </div>
     </div>
 
     <div class="row">
         @if($bingos->isNotEmpty())
-            <h2 class="sr-only">{{ t('Bingo games list') }}</h2>
+            <h2 class="visually-hidden">{{ t('Bingo games list') }}</h2>
             @foreach($bingos as $bingo)
                 @include('admin.bingo.partials.bingo-loop')
             @endforeach

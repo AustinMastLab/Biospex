@@ -10,7 +10,7 @@
     <header style="background-image: url(/images/page-banners/banner-field.jpg);">
         <nav class="header-admin navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo-admin font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo-admin fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -23,8 +23,8 @@
                 <h3 class="text-center pt-4 text-uppercase">{{ t('Biospex API') }}</h3>
                 <hr class="header mx-auto" style="width:300px;">
                 <div class="d-flex align-items-start justify-content-between my-4 mx-auto">
-                    <a class="btn btn-primary mr-4" href="https://biospex.docs.apiary.io/#">{{ t('API Docs') }}</a>
-                    <a class="btn btn-primary mr-4" href="https://github.com/iDigBio/Biospex">{{ t('GitHub') }}</a>
+                    <a class="btn btn-primary me-4" href="https://biospex.docs.apiary.io/#">{{ t('API Docs') }}</a>
+                    <a class="btn btn-primary me-4" href="https://github.com/iDigBio/Biospex">{{ t('GitHub') }}</a>
                 </div>
 
                 <h4 class="mt-2">{{ t('Authentication') }}</h4>

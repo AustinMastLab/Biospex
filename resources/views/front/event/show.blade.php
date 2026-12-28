@@ -9,7 +9,7 @@
     <header id="header-img" style="background-image: url(/images/page-banners/banner-image-group.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -19,7 +19,7 @@
 @section('content')
     <h1 class="page-title text-center pt-4 text-uppercase">{{ $event->title }}</h1>
     <hr class="header mx-auto" style="width:300px;">
-    <h2 class="sr-only">{{ t('Single Event Show') }}</h2>
+    <h2 class="visually-hidden">{{ t('Single Event Show') }}</h2>
     <div class="d-flex align-items-center justify-content-center ">
         @include('front.event.partials.event-loop')
     </div>

@@ -27,14 +27,13 @@
                                                    class="link">{{ t('Download Example DWC File.') }}</a>
                                             </span>
                     </div>
-                    <div class="custom-file">
-                        <label class="custom-file-label"
-                               for="dwc-file">{{ t('Choose file...') }}</label>
-                        <input type="file" name="dwc-file" class="custom-file-input a11y-form-control" id="dwc-file" accept=".zip" required>
+                    <div>
+                        <label class="form-label" for="dwc-file">{{ t('Choose file...') }}</label>
+                        <input type="file" name="dwc-file" class="form-control a11y-form-control" id="dwc-file" accept=".zip" required>
                     </div>
                     <div class="text-center mt-4">
                         <button type="submit"
-                                class="btn btn-primary pl-4 pr-4 text-uppercase">{{ t('Import') }}</button>
+                                class="btn btn-primary ps-4 pe-4 text-uppercase">{{ t('Import') }}</button>
                     </div>
                 </form>
             </div>
@@ -77,7 +76,7 @@
                                 </ol>
                             </span>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="dwc-recordset" class="mb-0">{{ t('Record Set Id/Url') }} <span
                                     class="color-action">*</span></label>
                         <input type="text" name="recordset" id="dwc-recordset" class="form-control a11y-form-control"
@@ -87,7 +86,7 @@
                     </div>
                     <div class="text-center mt-4">
                         <button type="submit"
-                                class="btn btn-primary pl-4 pr-4 text-uppercase">{{ t('Import') }}</button>
+                                class="btn btn-primary ps-4 pe-4 text-uppercase">{{ t('Import') }}</button>
                     </div>
                 </form>
             </div>
@@ -119,7 +118,7 @@
                                                class="link">{{ t('Download Example DWC File.') }}</a>
                                         </span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="dwc-url" class="mb-0">{{ t('URL') }} <span
                                         class="color-action">*</span></label>
                             <input type="url" name="dwc-url" id="dwc-url" class="form-control a11y-form-control"
@@ -127,7 +126,7 @@
                         </div>
                         <div class="text-center mt-4">
                             <button type="submit"
-                                    class="btn btn-primary pl-4 pr-4 text-uppercase">{{ t('Import') }}</button>
+                                    class="btn btn-primary ps-4 pe-4 text-uppercase">{{ t('Import') }}</button>
                         </div>
                     </form>
                 </div>

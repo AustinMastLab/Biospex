@@ -4,7 +4,7 @@
 
 /* Ensure "call-to-action" elements stay brand red (including FontAwesome <i> icons) */
 .color-action {
-  color: $brand-red !important;
+  color: var(--brand-red) !important;
 }
 
 .box-shadow {
@@ -48,7 +48,7 @@
 }
 
 .bg-brand-red {
-  background-color: $brand-red !important;
+  background-color: var(--brand-red) !important;
 }
 
 /* contributor logos */
@@ -60,7 +60,7 @@
 
 .loader {
   border: 16px solid #f3f3f3; /* Light grey */
-  border-top: 16px solid $brand-red; /* was #e83f29 */
+  border-top: 16px solid var(--brand-red); /* was #e83f29 */
   border-radius: 50%;
   width: 120px;
   height: 120px;
@@ -85,7 +85,7 @@
   padding: 10px;
 }
 
-// The bingo card: five squares a row, up to 80px each, shrinking to fit a phone's width.
+/* The bingo card: five squares a row, up to 80px each, shrinking to fit a phone's width. */
 .bingo {
   width: 100%;
   max-width: calc(5 * 82px);
@@ -116,14 +116,14 @@
   cursor: pointer
 }
 
-// Marked bingo squares: white on #6c757d is 4.7:1 (the old #a7abab was 2.3:1).
+/* Marked bingo squares: white on #6c757d is 4.7:1 (the old #a7abab was 2.3:1). */
 .clicked {
   background-color: #6c757d;
   color: #fff;
   cursor: pointer
 }
 
-// Bingo squares are buttons: keep the square look, and show keyboard focus.
+/* Bingo squares are buttons: keep the square look, and show keyboard focus. */
 button.square {
   padding: 0;
   background-color: transparent;
@@ -172,7 +172,7 @@ button.square {
   min-height: 44px;
 }
 
-// Hidden until Alpine starts, so Alpine-controlled content (menus, accordions) does not flash open.
+/* Hidden until Alpine starts, so Alpine-controlled content (menus, accordions) does not flash open. */
 [x-cloak] {
   display: none !important;
 }

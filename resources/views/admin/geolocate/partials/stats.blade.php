@@ -12,7 +12,7 @@
             @if(isset($expedition->geoLocateDataSource->data))
                 @foreach($expedition->geoLocateDataSource->data['stats'] as $label => $stat)
                     <tr>
-                        <td class="text-left">{{ $label }}</td>
+                        <td class="text-start">{{ $label }}</td>
                         <td>{{ $stat }}</td>
                     </tr>
                 @endforeach

@@ -15,13 +15,13 @@
                     <form method="post" action="{{ route('admin.mail.create') }}" role="form"
                           enctype="multipart/form-data">
                         @csrf
-                        <div class="form-row">
-                            <div class="form-group col-sm-6">
+                        <div class="row gx-2">
+                            <div class="mb-3 col-sm-6">
                                 <label for="recipients"
                                        class="col-form-label required">{{ t('Recipients') }}
                                     :</label>
                                 <select name="recipients" id="recipients"
-                                        class="form-control custom-select {{ ($errors->has('recipients')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                        class="form-select {{ ($errors->has('recipients')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                         required>
                                     <option {{ old('recipients') === 'owners' ? ' selected=selected' : '' }} value="owners">
                                         Project Owners
@@ -34,7 +34,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="subject" class="col-form-label required">{{ t('Subject') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('subject')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="subject" name="subject"
@@ -43,7 +43,7 @@
                         </div>
 
                         <div>{{ t('** Only type message. Greeting and signature added automatically.') }}</div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="message" class="col-form-label required">{{ t('Message') }}
                                 :</label>
                             <textarea id="message" name="message"

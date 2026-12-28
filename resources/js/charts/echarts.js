@@ -100,7 +100,7 @@ export function renderDataTable(host, caption, headings, rows) {
         th.scope = 'col';
         th.textContent = heading;
         if (index > 0) {
-            th.className = 'text-right';
+            th.className = 'text-end';
         }
         headRow.appendChild(th);
     });
@@ -112,10 +112,10 @@ export function renderDataTable(host, caption, headings, rows) {
             const cell = index === 0 ? document.createElement('th') : tr.insertCell();
             if (index === 0) {
                 cell.scope = 'row';
-                cell.className = 'font-weight-normal';
+                cell.className = 'fw-normal';
                 tr.appendChild(cell);
             } else {
-                cell.className = 'text-right';
+                cell.className = 'text-end';
             }
             cell.textContent = typeof value === 'number' ? numberFormat.format(value) : value;
         });

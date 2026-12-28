@@ -18,7 +18,7 @@
     <table id="geolocate-tbl" class="table table-striped table-bordered data-table">
         <thead>
         <tr>
-            <th scope="col"><span class="sr-only">{{ t('Delete') }}</span></th>
+            <th scope="col"><span class="visually-hidden">{{ t('Delete') }}</span></th>
             <th scope="col">{{ t('Community') }}</th>
             <th scope="col">{{ t('# Assigned DataSources') }}</th>
         </tr>

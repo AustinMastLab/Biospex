@@ -6,7 +6,7 @@
 {{-- Mobile hamburger toggler (must be focusable for keyboard/ADA) --}}
 <button
         type="button"
-        class="navbar-toggler d-block d-sm-block d-md-none ml-auto p-0 border-0 bg-transparent"
+        class="navbar-toggler d-block d-sm-block d-md-none ms-auto p-0 border-0 bg-transparent"
         @click="menuOpen = !menuOpen"
         aria-controls="navbarsExampleDefault"
         :aria-expanded="menuOpen.toString()"
@@ -21,8 +21,8 @@
 </button>
 
 <div class="navbar-collapse w-100" id="navbarsExampleDefault" x-show="menuOpen" x-cloak>
-    <ul class="navbar-nav ml-auto">
-        <li class="nav-item mr-2 dropdown" :class="{ 'show': open }" x-data="{ open: false }"
+    <ul class="navbar-nav ms-auto">
+        <li class="nav-item me-2 dropdown" :class="{ 'show': open }" x-data="{ open: false }"
             @keydown.escape="if (open) { open = false; $refs.toggle.focus() }"
             @click.outside="open = false"
             @focusout="if (! $el.contains($event.relatedTarget)) open = false">
@@ -40,20 +40,20 @@
         </li>
 
         <li class="nav-item active">
-            <a class="nav-link nav-audit-contrast mr-2 text-uppercase" href="{{ route('front.projects.index') }}">
-                {{ t('Projects') }} <span class="sr-only">(current)</span>
+            <a class="nav-link nav-audit-contrast me-2 text-uppercase" href="{{ route('front.projects.index') }}">
+                {{ t('Projects') }} <span class="visually-hidden">(current)</span>
             </a>
         </li>
 
-        <li class="nav-item mr-2">
+        <li class="nav-item me-2">
             <a class="nav-link nav-audit-contrast text-uppercase" href="{{ route('front.expeditions.index') }}">{{ t('Expeditions') }}</a>
         </li>
 
-        <li class="nav-item mr-2">
+        <li class="nav-item me-2">
             <a class="nav-link nav-audit-contrast text-uppercase" href="{{ route('front.events.index') }}">{{ t('Events') }}</a>
         </li>
 
-        <li class="nav-item mr-2 dropdown" :class="{ 'show': open }" x-data="{ open: false }"
+        <li class="nav-item me-2 dropdown" :class="{ 'show': open }" x-data="{ open: false }"
             @keydown.escape="if (open) { open = false; $refs.toggle.focus() }"
             @click.outside="open = false"
             @focusout="if (! $el.contains($event.relatedTarget)) open = false">
@@ -83,11 +83,11 @@
             </div>
         </li>
 
-        <li class="nav-item mr-2">
+        <li class="nav-item me-2">
             <a class="nav-link nav-audit-contrast text-uppercase" href="{{ route('front.bingos.index') }}">{{ t('Games') }}</a>
         </li>
 
-        <li class="nav-item mr-2">
+        <li class="nav-item me-2">
             <a class="nav-link nav-audit-contrast text-uppercase" href="{{ route('front.contact.index') }}">{{ t('Contact') }}</a>
         </li>
 
@@ -102,7 +102,7 @@
                    :aria-expanded="open.toString()"
                    aria-expanded="false">{{ t('Admin') }}</a>
 
-                <div class="dropdown-menu dropdown-menu-right" :class="{ 'show': open }" @click="open = false" aria-labelledby="dropdown02">
+                <div class="dropdown-menu dropdown-menu-end" :class="{ 'show': open }" @click="open = false" aria-labelledby="dropdown02">
                     <a href="{{ route('admin.groups.index') }}" class="dropdown-item text-uppercase"
                        type="button">{{ t('Manage Groups') }}</a>
                     <a href="{{ route('admin.projects.index') }}" class="dropdown-item text-uppercase"

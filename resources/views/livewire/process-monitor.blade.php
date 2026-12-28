@@ -4,7 +4,7 @@
             {{ t('Stats update every 5 seconds.') }}
         </p>
 
-        <div class="space-y-5 pl-3 pr-3">
+        <div class="space-y-5 ps-3 pe-3">
             {{-- OCR Section --}}
             <div class="text-center">
                 <h4 class="mb-3">{{ t('OCR Processes') }}</h4>

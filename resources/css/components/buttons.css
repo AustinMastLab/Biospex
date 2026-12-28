@@ -4,12 +4,12 @@
 
 /* Ensure Bootstrap link-style buttons follow the same brand color */
 .btn-link {
-  color: $brand-red;
+  color: var(--brand-red);
 }
 
 .btn-link:hover,
 .btn-link:focus {
-  color: darken($brand-red, 8%);
+  color: #a63422;
   text-decoration: underline;
 }
 
@@ -18,8 +18,8 @@
 }
 
 .btn.btn-primary {
-  background-color: $brand-red;
-  border-color: $brand-red;
+  background-color: var(--brand-red);
+  border-color: var(--brand-red);
   padding: 10px 30px;
   color: white;
   transition: .25s ease-out;
@@ -35,13 +35,13 @@
 }
 
 .btn.btn-primary:hover i {
-  color: $brand-red !important;
+  color: var(--brand-red) !important;
 }
 
 .btn.btn-primary:hover {
   background-color: transparent;
-  color: $brand-red;
-  border-color: $brand-red;
+  color: var(--brand-red);
+  border-color: var(--brand-red);
 }
 
 .btn.btn-primary.green:hover {
@@ -50,7 +50,7 @@
   border-color: #1e7e34;
 }
 
-// The Digitizations year buttons: a gap between buttons and between rows when they wrap.
+/* The Digitizations year buttons: a gap between buttons and between rows when they wrap. */
 .year-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -61,8 +61,8 @@
 .btn-transcription-year, .btn-transcription-year:hover {
   padding: 10px 30px;
   background-color: transparent;
-  color: $brand-red;
-  border-color: $brand-red;
+  color: var(--brand-red);
+  border-color: var(--brand-red);
 }
 
 .btn-primary.focus {
@@ -76,22 +76,22 @@
 }
 
 .btn.btn-danger:hover {
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   color: white;
 }
 
 .btn-outline-primary {
-  color: $brand-red;
+  color: var(--brand-red);
   background-color: transparent;
   background-image: none;
-  border-color: $brand-red;
+  border-color: var(--brand-red);
 }
 
 .btn-outline-primary:hover {
   color: white;
-  background-color: $brand-red;
+  background-color: var(--brand-red);
   background-image: none;
-  border-color: $brand-red;
+  border-color: var(--brand-red);
 }
 
 .btn-outline-primary.focus, .btn-outline-primary:focus {
@@ -124,8 +124,8 @@
   }
 
   .btn.btn-danger:hover {
-    background-color: $brand-red; /* red -- link or call to action color */
-    border-color: $brand-red;
+    background-color: var(--brand-red); /* red -- link or call to action color */
+    border-color: var(--brand-red);
     color: white;
   }
 }
@@ -145,7 +145,7 @@
   justify-content: center;
   min-height: 44px;
 
-  color: $brand-red;
+  color: var(--brand-red);
   cursor: pointer;
   font: inherit;
   line-height: inherit;
@@ -153,21 +153,21 @@
 }
 
 .sort-page i {
-  color: $brand-red;
+  color: var(--brand-red);
 }
 
 .sort-page:hover,
 .sort-page:focus {
-  color: darken($brand-red, 8%);
+  color: #a63422;
 }
 
 .sort-page:hover i,
 .sort-page:focus i {
-  color: darken($brand-red, 8%);
+  color: #a63422;
 }
 
 .sort-page:focus-visible {
-  outline: 3px solid rgba($brand-red, 0.65);
+  outline: 3px solid rgb(200 63 41 / 0.65);
   outline-offset: 3px;
   border-radius: 3px;
 }

@@ -5,7 +5,7 @@
     <label for="{{ $id }}-per-page" class="mb-1">
         {{ t('Show') }}
         <select id="{{ $id }}-per-page"
-                class="custom-select custom-select-sm d-inline-block w-auto mx-1"
+                class="form-select form-select-sm d-inline-block w-auto mx-1"
                 wire:model.live="perPage">
             @foreach($perPageOptions as $option)
                 <option value="{{ $option }}">{{ $option }}</option>
@@ -17,7 +17,7 @@
         {{ t('Search') }}:
         <input type="search"
                id="{{ $id }}-search"
-               class="form-control form-control-sm d-inline-block w-auto ml-1"
+               class="form-control form-control-sm d-inline-block w-auto ms-1"
                autocomplete="off"
                aria-label="{{ $searchLabel }}"
                wire:model.live.debounce.300ms="search">

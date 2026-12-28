@@ -1,0 +1,50 @@
+/*!
+ * Copyright (C) 2014 - 2026, Biospex
+ * biospex@gmail.com
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/**
+ * The stylesheet for the public and admin pages (Filament has its own build).
+ * Bootstrap 5.3 comes in as its compiled CSS, with no Sass: theme it with CSS variables in variables.css.
+ */
+
+/* 1. Vendor */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'hamburgers/dist/hamburgers.min.css';
+
+/* 2. Variables and the Bootstrap 4 behaviour the pages still expect */
+@import './variables.css';
+@import './bootstrap-compat.css';
+
+/* 3. Layout */
+@import './layout/base.css';
+@import './layout/header.css';
+@import './layout/footer.css';
+
+/* 4. Components */
+@import './components/utilities.css';
+@import './components/buttons.css';
+@import './components/forms.css';
+@import './components/navbar.css';
+@import './components/dropdowns.css';
+@import './components/cards.css';
+@import './components/modals.css';
+@import './components/tables.css';
+@import './components/notifications.css';
+@import './components/rich-text-editor.css';
+
+/* 5. Pages */
+@import './pages/home.css';

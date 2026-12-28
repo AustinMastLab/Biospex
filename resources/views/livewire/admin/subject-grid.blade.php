@@ -25,12 +25,12 @@
             @if($rows->total() > $maxCount)
                 <p class="small mb-2">{{ t('%s subjects match. Filter them to %s or fewer to select them all at once.', number_format($rows->total()), number_format($maxCount)) }}</p>
             @endif
-            <button type="button" class="btn btn-primary btn-sm mr-1 mb-1" wire:click="$set('assigned', '{{ $assigned === 'chosen' ? 'all' : 'chosen' }}')">
+            <button type="button" class="btn btn-primary btn-sm me-1 mb-1" wire:click="$set('assigned', '{{ $assigned === 'chosen' ? 'all' : 'chosen' }}')">
                 <i class="fas fa-check-square" aria-hidden="true"></i>
                 {{ $assigned === 'chosen' ? t('Show all subjects') : t('Show selected subjects') }}
             </button>
             @php($tooManyToSelect = $rows->total() > $maxCount)
-            <button type="button" class="btn btn-primary btn-sm mr-1 mb-1" wire:click="selectAllMatching"
+            <button type="button" class="btn btn-primary btn-sm me-1 mb-1" wire:click="selectAllMatching"
                     @disabled($rows->total() === 0 || $tooManyToSelect)
                     @if($tooManyToSelect) title="{{ t('More than %s subjects match. Filter them to select all.', number_format($maxCount)) }}" @endif>
                 <i class="fas fa-check-double" aria-hidden="true"></i> {{ t('Select all %s', number_format($rows->total())) }}
@@ -43,10 +43,10 @@
 
     <div class="subject-grid-toolbar d-flex flex-wrap justify-content-between align-items-center mb-2">
         <div class="mb-1">
-            <button type="button" class="btn btn-primary btn-sm mr-1 mb-1" data-modal-target="#subject-grid-columns">
+            <button type="button" class="btn btn-primary btn-sm me-1 mb-1" data-modal-target="#subject-grid-columns">
                 <i class="fas fa-columns" aria-hidden="true"></i> {{ t('Columns') }}
             </button>
-            <button type="button" class="btn btn-primary btn-sm mr-1 mb-1" wire:click="clearFilters">
+            <button type="button" class="btn btn-primary btn-sm me-1 mb-1" wire:click="clearFilters">
                 <i class="fas fa-eraser" aria-hidden="true"></i> {{ t('Clear filters') }}
             </button>
             <button type="button" class="btn btn-primary btn-sm mb-1" wire:click="export">
@@ -55,7 +55,7 @@
         </div>
         <label for="subject-grid-per-page" class="mb-1">
             {{ t('Show') }}
-            <select id="subject-grid-per-page" class="custom-select custom-select-sm d-inline-block w-auto mx-1"
+            <select id="subject-grid-per-page" class="form-select form-select-sm d-inline-block w-auto mx-1"
                     wire:model.live="perPage">
                 @foreach(\App\Livewire\Admin\SubjectGrid::PER_PAGE_OPTIONS as $option)
                     <option value="{{ $option }}">{{ $option }}</option>
@@ -96,7 +96,7 @@
                     @php($position = array_search($column, $allColumns, true))
                     <td wire:key="filter-{{ $position }}">
                         @if($column === 'assigned')
-                            <select class="custom-select custom-select-sm" aria-label="{{ t('Filter by assigned') }}" wire:model.live="assigned">
+                            <select class="form-select form-select-sm" aria-label="{{ t('Filter by assigned') }}" wire:model.live="assigned">
                                 <option value="all">{{ t('All') }}</option>
                                 <option value="true">{{ t('Yes') }}</option>
                                 <option value="false">{{ t('No') }}</option>
@@ -109,7 +109,7 @@
                                 @endif
                             </select>
                         @elseif($column === 'exported')
-                            <select class="custom-select custom-select-sm" aria-label="{{ t('Filter by exported') }}" wire:model.live="exported">
+                            <select class="form-select form-select-sm" aria-label="{{ t('Filter by exported') }}" wire:model.live="exported">
                                 <option value="all">{{ t('All') }}</option>
                                 <option value="true">{{ t('Yes') }}</option>
                                 <option value="false">{{ t('No') }}</option>
@@ -143,10 +143,10 @@
                         @if($column === 'accessURI')
                             <td class="text-nowrap">
                                 <a href="{{ $value }}" target="_blank" rel="noopener noreferrer">{{ t('View Image') }}</a>
-                                <a href="#" class="prevent-default ml-2" data-modal-target="#global-modal" data-size="modal-lg"
+                                <a href="#" class="prevent-default ms-2" data-modal-target="#global-modal" data-size="modal-lg"
                                    data-title="{{ t('Preview Thumbnail') }}"
                                    data-url="{{ route('admin.images.preview', ['url' => $value]) }}">{{ t('View Thumb') }}</a>
-                                <a href="#" class="prevent-default ml-2" data-modal-target="#global-modal" data-size="modal-lg"
+                                <a href="#" class="prevent-default ms-2" data-modal-target="#global-modal" data-size="modal-lg"
                                    data-title="{{ t('View URL') }}"
                                    data-url="{{ route('admin.images.preview', ['url' => $value, 'url-view' => 'true']) }}">{{ t('View URL') }}</a>
                             </td>
@@ -174,7 +174,7 @@
     </div>
 
     <x-modal id="subject-grid-columns" :title="t('Columns')" size="modal-xl" wire:ignore.self>
-        <div class="px-4 pb-3 text-left">
+        <div class="px-4 pb-3 text-start">
             <p class="small mb-2">{{ t('Tick a column to show it, untick to hide it. Drag shown columns to change their order.') }}</p>
             <input type="search" class="form-control form-control-sm mb-3" autocomplete="off"
                    placeholder="{{ t('Find a column') }}" aria-label="{{ t('Find a column') }}"
@@ -185,7 +185,7 @@
                 @foreach($columns as $column)
                     @if($columnSearch === '' || str_contains(mb_strtolower($column), mb_strtolower($columnSearch)))
                         <li wire:key="shown-{{ $column }}" wire:sort:item="{{ $column }}" class="d-flex align-items-center" title="{{ $column }}">
-                            <span wire:sort:handle class="subject-grid-drag mr-2" title="{{ t('Drag to reorder') }}">
+                            <span wire:sort:handle class="subject-grid-drag me-2" title="{{ t('Drag to reorder') }}">
                                 <i class="fas fa-grip-vertical" aria-hidden="true"></i>
                             </span>
                             <label class="mb-0 text-truncate">

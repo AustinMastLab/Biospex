@@ -10,7 +10,7 @@
     <header style="background-image: url(/images/page-banners/banner-field.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -29,7 +29,7 @@
                 <form method="POST" action="{{ route('password.confirm') }}">
                     @csrf
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="password" class="col-form-label required">{{ t('Password') }}:</label>
                         <input type="password" class="form-control @error('password') is-invalid @enderror a11y-form-control"
                                id="password" name="password"

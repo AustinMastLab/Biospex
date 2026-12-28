@@ -22,13 +22,13 @@
                         <input type="hidden" name="entries"
                                value="{{ old('entries', old('entries', $event->teams->count() ?: 1)) }}">
                         <input type="hidden" name="owner_id" value="{{ old('owner_id', $event->owner_id)  }}">
-                        <div class="form-group">
+                        <div class="mb-3">
                             <div class="col-12 p-0">
                                 <label for="project_id" class="col-form-label required">{{ t('Project') }}:</label>
                             </div>
                             <div class="col-6 p-0">
                                 <select name="project_id" id="project_id"
-                                        class="form-control custom-select {{ ($errors->has('project_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                        class="form-select {{ ($errors->has('project_id')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                         required>
                                     @foreach($projects as $key => $title)
                                         <option {{ $key == old('project_id', $event->project_id) ?
@@ -37,14 +37,14 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="title" class="col-form-label required">{{ t('Title') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('title')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="title" name="title"
                                    value="{{ old('title', $event->title) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('title') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="description" class="col-form-label required">{{ t('Description') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('description')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -52,14 +52,14 @@
                                    value="{{ old('description', $event->description) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('description') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="contact" class="col-form-label required">{{ t('Contact') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('contact')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="contact" name="contact"
                                    value="{{ old('contact', $event->contact) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('contact') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="contact_email" class="col-form-label required">{{ t('Contact Email') }}
                                 :</label>
                             <input type="email"
@@ -69,25 +69,25 @@
                                    value="{{ old('contact_email', $event->contact_email) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('contact_email') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="hashtag" class="col-form-label">{{ t('Hash Tags') }}:</label>
                             <input type="text" class="form-control {{ ($errors->has('hashtag')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="hashtag" name="hashtag" placeholder="{{ t('Separated by commas') }}"
                                    value="{{ old('hashtag', $event->hashtag) }}">
                             <span class="invalid-feedback">{{ $errors->first('hashtag') }}</span>
                         </div>
-                        <div class="form-row">
-                            <div class="col-sm-4 form-group">
+                        <div class="row gx-2">
+                            <div class="col-sm-4 mb-3">
                                 @include('admin.event.partials.date-time-field', ['name' => 'start_date', 'label' => t('Start Date'), 'value' => $event->start_date->setTimezone($event->timezone)])
                             </div>
-                            <div class="col-sm-4 form-group">
+                            <div class="col-sm-4 mb-3">
                                 @include('admin.event.partials.date-time-field', ['name' => 'end_date', 'label' => t('End Date'), 'value' => $event->end_date->setTimezone($event->timezone)])
                             </div>
-                            <div class="col-sm-4 form-group">
+                            <div class="col-sm-4 mb-3">
                                 <label for="timezone"
                                        class="col-form-label required">{{ t('Timezone') }}:</label>
                                 <select name="timezone" id="timezone"
-                                        class="form-control custom-select {{ ($errors->has('timezone')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                        class="form-select {{ ($errors->has('timezone')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                         required>
                                     @foreach(time_zone_select() as $key => $value)
                                         <option {{ $key == old('timezone', $event->timezone) ?
@@ -97,7 +97,7 @@
                             </div>
                         </div>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <fieldset class="col-form-label p-0 m-0 border-0">
                                     <legend class="col-form-label mb-2">{{ t('Teams') }}:</legend>
 

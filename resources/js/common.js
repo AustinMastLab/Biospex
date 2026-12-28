@@ -101,7 +101,7 @@ document.addEventListener('click', (event) => {
 
 /**
  * Show a notification at the top centre of the page for six seconds (dismissible with ×).
- * Notifications stack below each other; styles are in components/_notifications.scss. The message is shown as text.
+ * Notifications stack below each other; styles are in components/notifications.css. The message is shown as text.
  *
  * @param {string} icon Font Awesome icon name without the "fa-" prefix, e.g. "check-circle"
  * @param {string} msg  The message

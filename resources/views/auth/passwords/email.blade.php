@@ -10,7 +10,7 @@
     <header style="background-image: url(/images/page-banners/banner-field.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -25,7 +25,7 @@
                 <form action="{{ route('app.password.email') }}" method="post" role="form">
                     @csrf
                     @honeypot
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="email" class="col-form-label required">{{ t('Email') }}:</label>
                         <input type="email" class="form-control @error('email') is-invalid @enderror a11y-form-control"
                                id="email" name="email"

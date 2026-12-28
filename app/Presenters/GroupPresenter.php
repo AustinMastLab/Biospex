@@ -173,7 +173,7 @@ class GroupPresenter extends Presenter
             .' data-title="'.e(t('Remove member')).'?"'
             .' data-content="'.e(t('This will permanently remove this member from the group.')).'">'
             .'<i class="fas fa-trash-alt" aria-hidden="true"></i>'
-            .'<span class="sr-only">'.$ariaLabel.'</span>'
+            .'<span class="visually-hidden">'.$ariaLabel.'</span>'
             .'</a>';
     }
 }

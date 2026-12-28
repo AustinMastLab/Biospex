@@ -17,7 +17,7 @@
                           role="form" enctype="multipart/form-data">
                         {!! method_field('put') !!}
                         @csrf
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="first_name" class="col-form-label required">{{ t('First Name') }}
                                 :</label>
                             <input type="text"
@@ -27,7 +27,7 @@
                                    value="{{ old('first_name', $user->profile->first_name) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('first_name') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="last_name" class="col-form-label required">{{ t('Last Name') }}:</label>
                             <input type="text"
                                    class="form-control {{ ($errors->has('last_name')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -36,7 +36,7 @@
                                    value="{{ old('last_name', $user->profile->last_name) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('last_name') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="email" class="col-form-label required">{{ t('Email') }}:</label>
                             <input type="email" class="form-control {{ ($errors->has('email')) ? 'is-invalid' : '' }} a11y-form-control"
                                    id="email" name="email"
@@ -44,14 +44,14 @@
                                    value="{{ old('email', $user->email) }}" required>
                             <span class="invalid-feedback">{{ $errors->first('email') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <div class="col-12 p-0">
                                 <label for="timezone" class="col-form-label required">{{ t('Timezone') }}
                                     :</label>
                             </div>
                             <div class="col-6 p-0">
                                 <select name="timezone" id="timezone"
-                                        class="form-control custom-select {{ ($errors->has('timezone')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
+                                        class="form-select {{ ($errors->has('timezone')) ? 'is-invalid' : '' }} a11y-form-control a11y-form-control"
                                         required>
                                     @foreach($timezones as $key => $value)
                                         <option {{ $key == old('timezone', $user->profile->timezone) ?
@@ -60,20 +60,20 @@
                                 </select>
                             </div>
                         </div>
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label class="form-check-inline col-form-label">
                                     <input class="form-check-input" type="checkbox" name="notification"
                                            value="1" {{ old('notification', $user->notification) ? 'checked' : '' }}>
                                     Notification (Receive notifications for projects you belong to)
                                 </label>
                             </div>
-                        <div class="form-row mt-4">
-                            <div class="form-group col-sm-6 mt-4">
+                        <div class="row gx-2 mt-4">
+                            <div class="mb-3 col-sm-6 mt-4">
                                 @livewire('image-upload', ['modelType' => 'Profile', 'fieldName' => 'avatar', 'maxSize' => 2048], key('avatar-upload-'.$user->id))
                                 <input type="hidden" name="avatar_path" id="avatar_path" value="{{ $user->profile->avatar_path }}">
                             </div>
                             <input type="hidden" name="current_avatar" value="{{ $user->profile->avatar_file_name }}">
-                            <div class="form-group col-sm-6">
+                            <div class="mb-3 col-sm-6">
                                 <img alt="profile avatar" class="img-fluid"
                                      style="display: inline; width: 100px; height: 100px;"
                                      src="{{ $user->profile->present()->showAvatar() }}"/>
@@ -94,7 +94,7 @@
                           action="{{ route('admin.users.password', [$user]) }}" role="form">
                         {!! method_field('put') !!}
                         @csrf
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="current_password" class="col-form-label required">{{ t('Old Password') }}
                                 :</label>
                             <input type="password"
@@ -104,7 +104,7 @@
                                    required>
                             <span class="invalid-feedback">{{ $errors->first('current_password') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="password" class="col-form-label required">{{ t('New Password') }}
                                 :</label>
                             <input type="password"
@@ -114,7 +114,7 @@
                                    required>
                             <span class="invalid-feedback">{{ $errors->first('password') }}</span>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="password_confirmation"
                                    class="col-form-label required">{{ t('Confirm Password') }}:</label>
                             <input type="password"

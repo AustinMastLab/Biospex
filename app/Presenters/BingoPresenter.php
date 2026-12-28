@@ -187,7 +187,7 @@ class BingoPresenter extends Presenter
         return '<a href="'.$url.'"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-primary my-4 ml-2 text-uppercase js-popup-window"
+            class="btn btn-primary my-4 ms-2 text-uppercase js-popup-window"
             data-popup-name="Biospex_Bingo_Card"
             data-popup-width="700"
             data-popup-height="800"

@@ -4,7 +4,7 @@
         <table id="geolocate-tbl" class="table table-striped table-bordered data-table">
             <thead>
             <tr>
-                <th scope="col" style="width: 5%"><span class="sr-only">{{ t('Delete') }}</span></th>
+                <th scope="col" style="width: 5%"><span class="visually-hidden">{{ t('Delete') }}</span></th>
                 <x-data-table.sort-header field="name" :label="t('Name')" :sort-field="$sortField" :sort-direction="$sortDirection"/>
                 <x-data-table.sort-header field="expeditions_count" :label="t('# Assigned Expeditions')" :sort-field="$sortField" :sort-direction="$sortDirection"/>
             </tr>
@@ -23,7 +23,7 @@
                            data-title="{{ t('Delete GeoLocateExport Form') }}?"
                            data-content="{{ t('This will permanently delete the form') }}">
                             <i class="fas fa-trash-alt" aria-hidden="true"></i>
-                            <span class="sr-only">{{ t('Delete GeoLocateExport Form') }}</span>
+                            <span class="visually-hidden">{{ t('Delete GeoLocateExport Form') }}</span>
                         </a>
                     </td>
                     <td>{{ $form->name }}</td>

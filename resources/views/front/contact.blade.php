@@ -10,7 +10,7 @@
     <header id="header-img" style="background-image: url(/images/page-banners/banner-contact-smile.jpg);">
         <nav class="header navbar navbar-expand-md box-shadow">
             <a href="/"><img src="/images/page/biospex_logo.svg" alt="BIOSPEX"
-                             class="my-0 mr-md-auto top-logo font-weight-normal"/></a>
+                             class="my-0 me-md-auto top-logo fw-normal"/></a>
             @include('common.nav')
         </nav>
     </header>
@@ -26,7 +26,7 @@
                 <form action="{{ route('front.contact.create') }}" method="post" role="form">
                     @csrf
                     @honeypot
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="name" class="col-form-label required">{{ t('Name') }}:</label>
                         <input type="text"
                                class="form-control a11y-form-control {{ ($errors->has('name')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -37,7 +37,7 @@
                                required>
                         <span class="invalid-feedback" role="alert">{{ $errors->first('name') }}</span>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="email" class="col-form-label required">{{ t('Email') }}:</label>
                         <input type="email"
                                class="form-control a11y-form-control {{ ($errors->has('email')) ? 'is-invalid' : '' }} a11y-form-control"
@@ -49,7 +49,7 @@
                                required>
                         <span class="invalid-feedback" role="alert">{{ $errors->first('email') }}</span>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="message" class="col-form-label required">{{ t('Message') }}:</label>
                         <textarea rows="6"
                                   class="form-control a11y-form-control {{ ($errors->has('message')) ? 'is-invalid' : '' }} a11y-form-control"

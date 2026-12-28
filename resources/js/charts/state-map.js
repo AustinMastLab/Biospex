@@ -125,7 +125,7 @@ if (element) {
             const state = data[index];
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'btn btn-link p-0 text-left';
+            button.className = 'btn btn-link p-0 text-start';
             button.textContent = state.label;
             button.addEventListener('click', () => showCounties(state));
             row.cells[0].replaceChildren(button);

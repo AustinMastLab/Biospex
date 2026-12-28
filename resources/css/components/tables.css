@@ -4,17 +4,17 @@
 
 /* Global: improve Bootstrap pagination contrast */
 .page-link {
-  color: $brand-red;
+  color: var(--brand-red);
 }
 
 .page-link:hover,
 .page-link:focus {
-  color: darken($brand-red, 8%);
+  color: #a63422;
 }
 
 .page-item.active .page-link {
-  background-color: $brand-red;
-  border-color: $brand-red;
+  background-color: var(--brand-red);
+  border-color: var(--brand-red);
   color: #ffffff;
 }
 
@@ -25,16 +25,16 @@ table.data-table {
 }
 
 table.data-table tbody a {
-  color: $brand-red;
+  color: var(--brand-red);
 }
 
 table.data-table.table-striped tbody tr:nth-of-type(odd) a {
-  color: darken($brand-red, 14%);
+  color: #8d2c1d;
 }
 
 table.data-table tbody a:hover,
 table.data-table tbody a:focus {
-  color: darken($brand-red, 8%);
+  color: #a63422;
   text-decoration: underline;
 }
 
@@ -43,7 +43,7 @@ table.data-table tbody a:focus {
   width: 100%;
   max-height: 22rem;
   overflow-y: auto;
-  // Wide tables (a column per team or expedition) scroll sideways too.
+  /* Wide tables (a column per team or expedition) scroll sideways too. */
   overflow-x: auto;
 
   table.data-table {
@@ -153,7 +153,7 @@ table.data-table tbody a:focus {
   padding: 0;
   border: 0;
   background: none;
-  color: $brand-red;
+  color: var(--brand-red);
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
